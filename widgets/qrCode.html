@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>WhatsApp Dashboard Connect</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+    <script src="https://live.zwidgets.com/js-sdk/1.4/ZohoEmbededAppSDK.min.js"></script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", "Segoe UI", sans-serif;
+      }
+
+      body {
+        height: 100vh;
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* MAIN WRAPPER */
+      .wrapper {
+        width: 1150px;
+        max-width: 95%;
+        height: 620px;
+        background: #ffffff;
+        border-radius: 22px;
+        display: flex;
+        overflow: hidden;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.25);
+      }
+
+      /* LEFT PANEL */
+      .left {
+        width: 420px;
+        padding: 55px;
+        background: linear-gradient(160deg, #ffffff, #f3f6f9);
+        transition: 0.4s ease;
+      }
+
+      .left.hide {
+        width: 0;
+        padding: 0;
+        overflow: hidden;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 45px;
+      }
+      .logo img {
+        width: 46px;
+      }
+      .logo span {
+        font-size: 26px;
+        font-weight: 700;
+      }
+
+      .left h4 {
+        font-size: 22px;
+        margin-bottom: 20px;
+        font-weight: 600;
+      }
+
+      .left ol {
+        padding-left: 18px;
+        font-size: 16px;
+        line-height: 1.9;
+        color: #444;
+      }
+
+      /* RIGHT PANEL */
+      .right {
+        flex: 1;
+        background: #f7f9fb;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* CARD */
+      .cardBox {
+        width: 420px;
+        background: #fff;
+        border-radius: 22px;
+        padding: 40px;
+        text-align: center;
+        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.15);
+        animation: pop 0.5s ease;
+      }
+
+      @keyframes pop {
+        from {
+          transform: scale(0.95);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      /* QR */
+      .qrBox {
+        width: 260px;
+        height: 260px;
+        margin: auto;
+        border-radius: 20px;
+        background: #f1f3f5;
+        border: 2px dashed #25d366;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      #qr {
+        width: 220px;
+        height: 220px;
+      }
+
+      #qrStatus {
+        margin-top: 18px;
+        font-size: 15px;
+        color: #666;
+      }
+
+      /* CONNECTED STATE */
+      #success {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+        animation: fadeUp 0.6s ease;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(15px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .tick {
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #25d366, #1ebe57);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 56px;
+        color: #fff;
+        box-shadow: 0 0 25px rgba(37, 211, 102, 0.6);
+      }
+
+      .connectedText {
+        font-size: 22px;
+        font-weight: 600;
+        color: #222;
+      }
+
+      .connectedSub {
+        font-size: 14px;
+        color: #666;
+      }
+
+      /* TERMINATE */
+      .terminate {
+        margin-top: 10px;
+        background: linear-gradient(135deg, #ff4d4f, #e84142);
+        color: #fff;
+        border: none;
+        padding: 12px 34px;
+        border-radius: 30px;
+        font-weight: 600;
+        letter-spacing: 0.3px;
+        cursor: pointer;
+        transition: 0.3s ease;
+        box-shadow: 0 8px 18px rgba(255, 77, 79, 0.4);
+      }
+
+      .terminate:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 24px rgba(255, 77, 79, 0.55);
+      }
+
+      /* ERROR STATE */
+      .error-msg {
+        color: #ff4d4f;
+        margin-top: 15px;
+        font-size: 14px;
+        padding: 10px;
+        background: #fff5f5;
+        border-radius: 8px;
+        border: 1px solid #ffccc7;
+      }
+
+      /* LOADING */
+      .loading {
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        border: 3px solid #f3f3f3;
+        border-top: 3px solid #25d366;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin-left: 10px;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* DISCONNECTED STATE */
+      .disconnected-msg {
+        color: #faad14;
+        margin-top: 15px;
+        font-size: 14px;
+        padding: 10px;
+        background: #fffbe6;
+        border-radius: 8px;
+        border: 1px solid #ffe58f;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="wrapper">
+      <!-- LEFT -->
+      <div class="left" id="leftPanel">
+        <div class="logo">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+          />
+          <span>WhatsApp Web</span>
+        </div>
+
+        <h4>Connect your WhatsApp</h4>
+        <ol>
+          <li>Open WhatsApp on your phone</li>
+          <li>Go to <b>Settings → Linked Devices</b></li>
+          <li>Scan the QR code</li>
+        </ol>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="right">
+        <div class="cardBox">
+          <!-- QR Container -->
+          <div class="qrBox">
+            <img id="qr" />
+          </div>
+
+          <div id="qrStatus">Initializing WhatsApp connection...</div>
+
+          <!-- Disconnected Message -->
+          <div
+            id="disconnectedMsg"
+            class="disconnected-msg"
+            style="display: none"
+          >
+            WhatsApp disconnected from mobile. Please scan QR code again.
+          </div>
+
+          <!-- Error Message -->
+          <div id="errorMsg" class="error-msg" style="display: none"></div>
+
+          <!-- Connected State -->
+          <div id="success">
+            <div class="connectedText">WhatsApp Connected</div>
+            <div class="connectedSub" id="sessionInfo">Session is active</div>
+            <button class="terminate" onclick="terminateSession()">
+              Terminate Session
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const API = "http://localhost:8000";
+      // const API = "https://whatsapp.fairforse.com/testapi";
+
+      const API_KEY = "FFJt3of4c5itnbmt";
+
+      console.log("APi uRl: ", API);
+      
+      // Global variables
+      let sessionId;
+      let qrTimer = null;
+      let statusTimer = null;
+      let disconnectMonitorTimer = null;
+      let terminated = false;
+      let connectionStatus = "disconnected"; // disconnected, waiting_qr, connected
+      let orgId1, sessionId1;
+
+      // DOM Elements
+      const leftPanel = document.getElementById("leftPanel");
+      const qr = document.getElementById("qr");
+      const qrStatus = document.getElementById("qrStatus");
+      const success = document.getElementById("success");
+      const errorMsg = document.getElementById("errorMsg");
+      const disconnectedMsg = document.getElementById("disconnectedMsg");
+      const sessionInfo = document.getElementById("sessionInfo");
+
+      // Show connected state
+      function showConnected() {
+        console.log("Showing connected state");
+        clearTimers();
+
+        qr.style.display = "none";
+        qrStatus.style.display = "none";
+        errorMsg.style.display = "none";
+        disconnectedMsg.style.display = "none";
+        success.style.display = "flex";
+        leftPanel.classList.add("hide");
+        connectionStatus = "connected";
+
+        // Start monitoring for logout from mobile (low frequency)
+        startDisconnectMonitor();
+      }
+
+      // Show disconnected state and reload QR
+      function showDisconnected() {
+        console.log("Showing disconnected state - Mobile logged out");
+        connectionStatus = "disconnected";
+        clearTimers();
+
+        // Show disconnected message
+        disconnectedMsg.style.display = "block";
+        success.style.display = "none";
+        leftPanel.classList.remove("hide");
+
+        // Show message for 2 seconds then reload QR
+        setTimeout(() => {
+          disconnectedMsg.style.display = "none";
+          resetUI();
+          startSession();
+        }, 2000);
+      }
+
+      // Reset UI to initial state
+      function resetUI() {
+        leftPanel.classList.remove("hide");
+        qr.style.display = "block";
+        qrStatus.style.display = "block";
+        qrStatus.innerText = "Generate QR code...";
+        success.style.display = "none";
+        errorMsg.style.display = "none";
+        disconnectedMsg.style.display = "none";
+      }
+
+      // Clear all timers
+      function clearTimers() {
+        if (qrTimer) clearInterval(qrTimer);
+        if (statusTimer) clearInterval(statusTimer);
+        if (disconnectMonitorTimer) clearInterval(disconnectMonitorTimer);
+        qrTimer = null;
+        statusTimer = null;
+        disconnectMonitorTimer = null;
+      }
+
+      // Check session status
+      async function checkStatus() {
+        if (terminated) return;
+        // Don't poll status while already connected to reduce server load
+        if (connectionStatus === "connected") return;
+
+        try {
+          const res = await fetch(`${API}/session/status/${sessionId}`, {
+            headers: { "x-api-key": API_KEY },
+          });
+
+          if (!res.ok) {
+            console.error("Status check failed");
+            return;
+          }
+
+          const data = await res.json();
+          console.log("Status check:", data);
+
+          // CONNECTED ONLY if status is "open" or message is "session_connected"
+          if (
+            data?.status === "open" ||
+            data?.message === "session_connected"
+          ) {
+            if (connectionStatus !== "connected") {
+              showConnected();
+            }
+            return;
+          }
+
+          // DISCONNECTED if status is "closed" or message is "session_disconnected"
+          if (
+            data?.status === "closed" ||
+            data?.message === "session_disconnected" ||
+            data?.status === "disconnected"
+          ) {
+            if (connectionStatus === "connected") {
+              console.log("Session disconnected - showing QR");
+              showDisconnected();
+            } else if (connectionStatus === "waiting_qr") {
+              // If waiting for QR but session is closed, reload QR
+              console.log("Session closed while waiting - reloading QR");
+              loadQr();
+            }
+            return;
+          }
+
+          // QR WAITING state
+          if (data?.status === "qr_waiting" || data?.qr !== "not_available") {
+            if (connectionStatus !== "waiting_qr") {
+              console.log("QR waiting state detected");
+              connectionStatus = "waiting_qr";
+              loadQr();
+            }
+            return;
+          }
+        } catch (error) {
+          console.error("Status check error:", error);
+        }
+      }
+
+      // Detailed status check
+      async function checkDetailedStatus() {
+        try {
+          const res = await fetch(`${API}/session/status/${sessionId}`, {
+            headers: { "x-api-key": API_KEY },
+          });
+
+          if (!res.ok) {
+            throw new Error(`HTTP error! status: ${res.status}`);
+          }
+
+          const data = await res.json();
+          console.log("Detailed Status:", data);
+          return data;
+        } catch (error) {
+          console.error("Error in detailed status check:", error);
+          return null;
+        }
+      }
+
+      // Load QR code
+      async function loadQr() {
+        if (terminated) return;
+
+        try {
+          const res = await fetch(`${API}/session/qr/${sessionId}`, {
+            headers: { "x-api-key": API_KEY },
+          });
+
+          if (!res.ok) {
+            throw new Error(`Failed to load QR: ${res.status}`);
+          }
+
+          const data = await res.json();
+
+          // Check if QR is available
+          if (data?.qr && data.qr !== "not_available") {
+            // Generate QR code image
+            QRCode.toDataURL(data.qr, (error, url) => {
+              if (!error) {
+                qr.src = url;
+                qrStatus.innerText = "Scan QR using WhatsApp";
+                connectionStatus = "waiting_qr";
+                console.log("QR code loaded successfully");
+              } else {
+                console.error("QR generation error:", error);
+                qrStatus.innerText = "Error generating QR";
+              }
+            });
+          } else {
+            console.log("QR not available yet, retrying...");
+            qrStatus.innerText = "Generating QR code...";
+          }
+        } catch (error) {
+          console.error("Error loading QR:", error);
+          qrStatus.innerText = "Failed to load QR. Retrying...";
+        }
+      }
+
+      // Restart session
+      async function restartSession() {
+        try {
+          const res = await fetch(`${API}/session/restart/${sessionId}`, {
+            headers: { "x-api-key": API_KEY },
+          });
+          const data = await res.json();
+          console.log("session is restarted with id", sessionId);
+          if (res.ok) {
+            console.log("Session restarted successfully");
+            return true;
+          } else {
+            console.error("Failed to restart session");
+            return false;
+          }
+        } catch (error) {
+          console.error("Error restarting session:", error);
+          return false;
+        }
+      }
+
+      // Start disconnect monitoring (when connected) - LOW FREQUENCY
+      function startDisconnectMonitor() {
+        // Clear any existing monitor
+        if (disconnectMonitorTimer) clearInterval(disconnectMonitorTimer);
+        // Use much lower frequency while connected to reduce server load
+        const intervalMs = 30000; // 30 seconds instead of 3 seconds
+        disconnectMonitorTimer = setInterval(async () => {
+          if (terminated || connectionStatus !== "connected") {
+            clearInterval(disconnectMonitorTimer);
+            return;
+          }
+          try {
+            const res = await fetch(`${API}/session/status/${sessionId}`, {
+              headers: { "x-api-key": API_KEY },
+              cache: "no-cache",
+            });
+            if (!res.ok) {
+              console.log("Monitor: API error, assuming disconnected");
+              showDisconnected();
+              return;
+            }
+            const data = await res.json();
+            console.log("Monitor check:", data);
+            // CRITICAL: Check if actually disconnected
+            const isDisconnected =
+              data?.status === "closed" ||
+              data?.message === "session_disconnected" ||
+              data?.status === "disconnected";
+            if (isDisconnected) {
+              console.log("DISCONNECTED DETECTED - Mobile logged out:", data);
+              showDisconnected();
+            }
+          } catch (error) {
+            console.error("Monitor error:", error);
+            showDisconnected();
+          }
+        }, intervalMs);
+      }
+
+      // Get admin data from Zoho
+      async function getAdminData() {
+        try {
+          const res = await fetch(`${API}/zoho/getAdmin`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "x-api-key": API_KEY,
+            },
+            body: JSON.stringify({ orgId: orgId1 }),
+          });
+
+          if (!res.ok) {
+            throw new Error(`Admin API error: ${res.status}`);
+          }
+          console.log("Admin data response status:", res);
+          return await res.json();
+        } catch (error) {
+          console.error("Error getting admin data:", error);
+          return { message: { multi: true } };
+        }
+      }
+
+      // Start a new session
+      async function startSession() {
+        terminated = false;
+        connectionStatus = "starting";
+        resetUI();
+
+        // Show loading
+        qrStatus.innerHTML =
+          "Checking session status... <span class='loading'></span>";
+
+        try {
+          // Get admin configuration
+          const adminData = await getAdminData();
+          const multiresponseIS = adminData?.message;
+          console.log("Admin multi setting:", multiresponseIS);
+
+          const multi = adminData?.message?.multi;
+          console.log("Admin Multi session response:", multi);
+          // Determine session ID
+          if (multi === false) {
+            let data = adminData?.message?.userId;
+            sessionId = data;
+            console.log("Using Org ID as session ID:", sessionId);
+          } else {
+            sessionId = sessionId1;
+            console.log("Using User ID as session ID:", sessionId);
+          }
+
+          // Check current session status
+          const currentStatus = await checkDetailedStatus();
+
+          if (!currentStatus) {
+            // Start new session
+            console.log("No existing session - starting new");
+            const res = await fetch(`${API}/session/start/${sessionId}`, {
+              headers: { "x-api-key": API_KEY },
+            });
+            const data = await res.json();
+            console.log("session is started with id", sessionId);
+            // Load QR after short delay
+            setTimeout(() => loadQr(), 1000);
+          } else if (
+            currentStatus?.status === "closed" ||
+            currentStatus?.message === "session_disconnected"
+          ) {
+            console.log("Session closed/disconnected - restarting");
+            await restartSession();
+            setTimeout(() => loadQr(), 1000);
+          } else if (currentStatus?.status === "qr_waiting") {
+            console.log("QR waiting - loading QR");
+            loadQr();
+          } else if (
+            currentStatus?.status === "open" ||
+            currentStatus?.message === "session_connected"
+          ) {
+            console.log("Session already open - showing connected");
+            showConnected();
+            return;
+          } else {
+            // Unknown status - start fresh
+            console.log("Unknown status - starting fresh");
+            const res = await fetch(`${API}/session/start/${sessionId}`, {
+              headers: { "x-api-key": API_KEY },
+            });
+            const data = await res.json();
+            console.log("session is started with id", sessionId);
+            setTimeout(() => loadQr(), 1000);
+          }
+
+          // Set up timers for QR refresh and status check ONLY while not connected
+          if (connectionStatus !== "connected") {
+            qrTimer = setInterval(loadQr, 5000); // Refresh QR every 5 seconds while waiting
+            statusTimer = setInterval(checkStatus, 2000); // Check status every 2 seconds while waiting
+          }
+        } catch (error) {
+          console.error("Error in startSession:", error);
+          qrStatus.innerText = "Error starting session";
+          errorMsg.style.display = "block";
+          errorMsg.textContent =
+            "Failed to initialize. Please refresh the page.";
+        }
+      }
+
+      // Terminate session manually
+      async function terminateSession() {
+        if (
+          !confirm("Are you sure you want to terminate this WhatsApp session?")
+        ) {
+          return;
+        }
+
+        // Perform one on-demand status check before terminating
+        try {
+          const status = await checkDetailedStatus();
+          console.log("Status before terminate:", status);
+        } catch (e) {
+          console.warn("Could not get status before terminate", e);
+        }
+
+        terminated = true;
+        connectionStatus = "terminated";
+        clearTimers();
+
+        // Show terminating message
+        success.style.display = "none";
+        resetUI();
+        qrStatus.innerHTML =
+          "Terminating session... <span class='loading'></span>";
+
+        try {
+          const res = await fetch(`${API}/session/terminate/${sessionId}`, {
+            headers: { "x-api-key": API_KEY },
+          });
+          console.log("session is terminated", res);
+
+          if (res.ok) {
+            console.log("Session terminated manually");
+            qrStatus.innerText = "Session terminated. Restarting...";
+
+            // Restart session after delay
+            setTimeout(() => {
+              terminated = false;
+              startSession();
+            }, 1500);
+          } else {
+            throw new Error("Termination failed");
+          }
+        } catch (error) {
+          console.error("Error terminating session:", error);
+          qrStatus.innerText = "Error terminating session";
+          errorMsg.style.display = "block";
+          errorMsg.textContent = "Failed to terminate. Please try again.";
+
+          // Still try to restart
+          setTimeout(() => {
+            terminated = false;
+            startSession();
+          }, 3000);
+        }
+      }
+
+      // Initialize Zoho app
+      ZOHO.embeddedApp.on("PageLoad", async function () {
+        try {
+          console.log("Initializing Zoho CRM connection...");
+          user = await ZOHO.CRM.CONFIG.getCurrentUser();
+          orgInfo = await ZOHO.CRM.CONFIG.getOrgInfo();
+          orgId1 = orgInfo.org[0].zgid;
+          sessionId1 = user.users[0].id;
+
+          //  orgId1 = "895394812";
+          //  sessionId1 = "6927226000000571001";
+
+          console.log(
+            "Zoho initialized - Org ID:",
+            orgId1,
+            "User ID:",
+            sessionId1,
+          );
+
+          // Start the session
+          startSession();
+        } catch (error) {
+          console.error("Zoho initialization error:", error);
+          qrStatus.innerText = "Failed to initialize Zoho CRM";
+          errorMsg.style.display = "block";
+          errorMsg.textContent = "CRM connection error. Please refresh.";
+        }
+      });
+
+      // Initialize Zoho embedded app
+      ZOHO.embeddedApp.init();
+
+      // Handle page visibility changes
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden && connectionStatus === "connected") {
+          // Page became visible, but don't aggressively check - wait for next scheduled monitor
+          console.log("Page visible again");
+        }
+      });
+
+      // Handle beforeunload
+      window.addEventListener("beforeunload", function () {
+        clearTimers();
+      });
+
+      // Global function for terminate button
+      window.terminateSession = terminateSession;
+    </script>
+  </body>
+</html>

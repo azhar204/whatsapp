@@ -1,0 +1,325 @@
+{
+        "id": "3733732000000191015",
+        "clientId": "1000.11URC786A1IWFDYP8Q1NFOV8I8D8YZ",
+        "secretId": "1c3fe9ab96d294db5d43040eadb4c124ef31d5929e",
+        "refreshToken": "1000.9636e141bffcf922c95ca513ed5f2aff.f79358b77dd6b3ed2b388bc8e5390bdb",
+        "accessToken": "1000.4004852062ee083e759991d5dcd0ac76.b1346cca051f81c7f60822f68d25cec6",
+        "baseUrl": "https://accounts.zoho.com",
+        "primaryEmail": "fairchance@fairchanceforcrm.com",
+        "moduleName": "CustomModule1",
+        "orgId": "681730188",
+        "socketId": "4_SwFHC3y9ihuogQAABf",
+        "status": "disconnected",
+        "role":"admin",
+        "multi":"true"
+    }
+
+
+    {
+    "data":{
+        "id": "3733732000000191015",
+        "clientId": "1000.11URC786A1IWFDYP8Q1NFOV8I8D8YZ",
+        "secretId": "1c3fe9ab96d294db5d43040eadb4c124ef31d5929e",
+        "refreshToken": "1000.9636e141bffcf922c95ca513ed5f2aff.f79358b77dd6b3ed2b388bc8e5390bdb",
+        "accessToken": "1000.4004852062ee083e759991d5dcd0ac76.b1346cca051f81c7f60822f68d25cec6",
+        "baseUrl": "https://accounts.zoho.com",
+        "primaryEmail": "fairchance@fairchanceforcrm.com",
+        "moduleName": "CustomModule1",
+        "orgId": "681730188",
+        "socketId": "4_SwFHC3y9ihuogQAABf",
+        "status": "disconnected",
+        "role":"admin",
+        "multi":"true"
+    }
+}
+
+
+
+
+const axios = require('axios');
+const fs = require('fs');
+const path = require('path');
+const FormData = require('form-data');
+
+async function downloadMediaFile(mediaId, accessToken) {
+    try {
+        const url = `https://graph.facebook.com/v18.0/${mediaId}`;
+        const response = await axios.get(url, {
+            headers: {
+                'Authorization': `Bearer ${accessToken}`
+            }
+        });
+
+        const fileUrl = response.data.url;
+        const mimeType = response.data.mime_type;
+        
+        let extension = '';
+        if (mimeType === 'image/jpeg') extension = '.jpg';
+        else if (mimeType === 'image/png') extension = '.png';
+        else if (mimeType === 'video/mp4') extension = '.mp4';
+        else if (mimeType === 'audio/mpeg') extension = '.mp3';
+        else if (mimeType === 'audio/ogg; codecs=opus') extension = '.ogg';
+        else if (mimeType === 'application/pdf') extension = '.pdf';
+        
+        const fileName = `${mediaId}${extension}`;
+        const filePath = path.join(__dirname, 'downloads', fileName);
+
+        if (!fs.existsSync(path.dirname(filePath))) {
+            fs.mkdirSync(path.dirname(filePath), { recursive: true });
+        }
+
+        const fileResponse = await axios({
+            method: 'get',
+            url: fileUrl,
+            headers: {
+                'Authorization': `Bearer ${accessToken}`
+            },
+            responseType: 'stream'
+        });
+
+        const writer = fs.createWriteStream(filePath);
+        fileResponse.data.pipe(writer);
+
+        return new Promise((resolve, reject) => {
+            writer.on('finish', () => resolve(filePath));
+            writer.on('error', reject);
+        });
+
+    } catch (error) {
+        console.error("Error downloading media:", error.response?.data || error.message);
+        return null;
+    }
+}
+
+app.post("/callback", async (req, res) => {
+    const payload = req.body;
+    console.log("Meta Webhook Payload: ", payload);
+
+    try {
+        let messageObj = payload.entry[0].changes[0].value
+        let entityId = payload.entry[0].id;
+        let messages = messageObj.messages[0];
+        console.log(" Messages:  ", messages);
+
+        let context = messages?.context;
+        console.log("Context: ", context);
+
+        let isReply = false;
+        let replyMessageId;
+
+        if (context) {
+            console.log("Reply Message ...");
+            isReply = true;
+            replyMessageId = context.id;
+            console.log("replyMessageId: ", replyMessageId);
+        }
+
+        let messageType = messages.type;
+        let textBody = '';
+        let caption = '';
+        let mediaId = "";
+        let senderNumber = messages.from;
+        let messageId = messages.id;
+
+        if (messageType === "text") {
+            textBody = messages.text.body;
+        } else if (["image", "audio", "video", "document"].includes(messageType)) {
+            if (messages[messageType]) {
+                mediaId = messages[messageType].id;
+                caption = messages[messageType].caption || '';
+            }
+        }
+
+        console.log("Message Type: ", messageType);
+        console.log("Media ID: ", mediaId);
+        console.log("Caption: ", caption);
+
+        let localFilePath = null;
+        if (mediaId) {
+            console.log("Downloading file with Media ID:", mediaId);
+            localFilePath = await downloadMediaFile(mediaId, process.env.WHATSAPP_TOKEN);
+            if (localFilePath) {
+                console.log("File successfully downloaded to:", localFilePath);
+            } else {
+                console.log("Failed to download file.");
+            }
+        }
+
+        let newData = {
+            sessionId: entityId,
+            number: senderNumber,
+            messageId: messageId,
+            messageType: "Incoming",
+            message: textBody || caption,
+            type: messageType,
+            isMeta: true,
+            mediaId: mediaId,
+            caption: caption,
+            localFilePath: localFilePath
+        }
+
+        if (isReply) {
+            let message = await findMessageById(replyMessageId);
+            if (message != false && message.type === "text") {
+                newData.replyMessage = message.message;
+            } else if (message == false) {
+                newData.replyMessage = replyMessageId;
+            }
+        }
+
+        let getOrgId = await findOrgIdBySessionId(entityId);
+
+        if (getOrgId != false) {
+            newData.orgId = getOrgId.orgId;
+        }
+
+        let createMessage = await createMetaMessageRecord(newData);
+
+        console.log("Created Message: ", createMessage);
+
+        return res.status(200).json({ success: true });
+    } catch (error) {
+        console.error("Webhook Error:", error);
+        return res.status(500).json({ success: false, error: error.message });
+    }
+});
+
+app.post("/api/send", upload.single("file"), async (req, res) => {
+    const { to, text, replyToId, type } = req.body;
+    const file = req.file;
+
+    console.log(`\n📤 SEND: to=${to}, text="${text}", type=${type}`);
+
+    if (!to) return res.status(400).json({ error: "Recipient required" });
+
+    let filesToCleanup = [];
+
+    try {
+        let payload = { 
+            messaging_product: "whatsapp", 
+            recipient_type: "individual",
+            to 
+        };
+
+        let replyContextData = null;
+        
+        if (replyToId) {
+            try {
+                const originalMsg = await Message.findById(replyToId);
+                if (originalMsg?.metaMessageId) {
+                    payload.context = { message_id: originalMsg.metaMessageId };
+                    replyContextData = {
+                        senderName: originalMsg.isIncoming ? String(originalMsg.from) : "You",
+                        body: String(originalMsg.body || "Message"),
+                        type: String(originalMsg.type || "text")
+                    };
+                }
+            } catch (e) {}
+        }
+
+        let savedMediaId = null;
+        let messageType = "text";
+
+        if (file) {
+            filesToCleanup.push(file.path);
+
+            let finalFilePath = file.path;
+            let finalMimeType = file.mimetype;
+            let finalFileName = file.originalname;
+
+            if (type === "audio" || file.mimetype.includes("audio") || file.mimetype.includes("webm")) {
+                try {
+                    const oggPath = await convertToOgg(file.path);
+                    finalFilePath = oggPath;
+                    finalMimeType = "audio/ogg; codecs=opus";
+                    finalFileName = "voice.ogg";
+                    filesToCleanup.push(oggPath);
+                } catch (e) {
+                    return res.status(500).json({ error: "Audio conversion failed" });
+                }
+            }
+
+            const formData = new FormData();
+            formData.append("messaging_product", "whatsapp");
+            formData.append("file", fs.createReadStream(finalFilePath), {
+                filename: finalFileName,
+                contentType: finalMimeType
+            });
+
+            try {
+                const uploadRes = await axios.post(
+                    `https://graph.facebook.com/v22.0/${process.env.PHONE_NUMBER_ID}/media`,
+                    formData,
+                    { 
+                        headers: { 
+                            Authorization: `Bearer ${process.env.WHATSAPP_TOKEN}`,
+                            ...formData.getHeaders()
+                        },
+                        maxBodyLength: Infinity
+                    }
+                );
+                savedMediaId = uploadRes.data.id;
+            } catch (e) {
+                return res.status(500).json({ error: "Media upload failed" });
+            }
+
+            if (type === "audio" || finalMimeType.includes("audio")) messageType = "audio";
+            else if (type === "video" || finalMimeType.startsWith("video")) messageType = "video";
+            else if (type === "image" || finalMimeType.startsWith("image")) messageType = "image";
+            else messageType = "document";
+
+            payload.type = messageType;
+            payload[messageType] = { id: savedMediaId };
+
+            if (text && messageType !== "audio") {
+                payload[messageType].caption = text;
+            }
+
+        } else if (text) {
+            payload.type = "text";
+            payload.text = { body: text };
+        } else {
+            return res.status(400).json({ error: "No content" });
+        }
+
+        const sendRes = await axios.post(
+            `https://graph.facebook.com/v22.0/${process.env.PHONE_NUMBER_ID}/messages`,
+            payload,
+            { headers: { Authorization: `Bearer ${process.env.WHATSAPP_TOKEN}` } }
+        );
+
+        const metaMessageId = sendRes.data.messages[0].id;
+
+        let newData = {
+            sessionId: process.env.PHONE_NUMBER_ID,
+            number: to,
+            messageId: metaMessageId,
+            messageType: "Outgoing",
+            message: text || '',
+            type: messageType,
+            isMeta: true,
+            mediaId: savedMediaId,
+            caption: (messageType !== 'text' && text) ? text : ''
+        };
+
+        if (replyContextData) {
+            newData.replyMessage = replyContextData.body;
+        }
+
+        let getOrgId = await findOrgIdBySessionId(process.env.PHONE_NUMBER_ID);
+        if (getOrgId != false) {
+            newData.orgId = getOrgId.orgId;
+        }
+
+        await createMetaMessageRecord(newData);
+        console.log("Created Outgoing Message Record: ", newData);
+
+        res.json({ success: true, messageId: metaMessageId });
+
+    } catch (error) {
+        console.error("❌ SEND ERROR:", error.response?.data || error.message);
+        res.status(500).json({ error: "Send failed", details: error.message });
+    } finally {
+        filesToCleanup.forEach(f => { try { fs.unlinkSync(f); } catch {} });
+    }
+});

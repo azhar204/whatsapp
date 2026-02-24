@@ -1,0 +1,226 @@
+/* Base Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  background-color: #f0f2f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Main Chat Container */
+.chat-widget {
+  width: 100%;
+  max-width: 420px;
+  height: 90vh;
+  background-color: #e5ddd5;
+  background-image: url('https://web.whatsapp.com/img/bg-chat-tile-light_a4be512e7195b6b733d9110b408f075d.png');
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Message Container */
+.chat-container {
+  flex-grow: 1;
+  padding: 10px 8px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background-color: rgba(229, 221, 213, 0.85);
+}
+
+/* Message Bubbles */
+.message {
+  position: relative;
+  padding: 8px 12px;
+  margin-bottom: 4px;
+  border-radius: 7.5px;
+  max-width: 75%;
+  word-wrap: break-word;
+  line-height: 1.4;
+  font-size: 14.2px;
+  box-shadow: 0 1px 0.5px rgba(0, 0, 0, 0.13);
+}
+
+/* Outgoing Messages */
+.message.outgoing {
+  background-color: #d9fdd3;
+  align-self: flex-end;
+  margin-left: 20%;
+  border-top-right-radius: 0;
+  margin-right: 8px;
+}
+
+/* Incoming Messages */
+.message.incoming {
+  background-color: #ffffff;
+  align-self: flex-start;
+  margin-right: 20%;
+  border-top-left-radius: 0;
+  margin-left: 8px;
+}
+
+/* Message Metadata */
+.message-meta {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: 4px;
+  font-size: 11px;
+  color: #667781;
+}
+
+.message-time {
+  margin-right: 4px;
+}
+
+/* Voice Message Styling */
+.voice-message {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  background-color: #ffffff;
+  border-radius: 7.5px;
+  width: 180px;
+}
+
+.voice-message.outgoing {
+  background-color: #d9fdd3;
+}
+
+.voice-waveform {
+  flex-grow: 1;
+  height: 20px;
+  background-color: rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  margin: 0 8px;
+  position: relative;
+}
+
+.voice-duration {
+  font-size: 12px;
+  color: #667781;
+}
+
+/* Input Area */
+.input-container {
+  display: flex;
+  padding: 8px 12px;
+  background-color: #f0f2f5;
+  align-items: center;
+  border-top: 1px solid #e9edef;
+}
+
+.input-container input[type="text"] {
+  flex-grow: 1;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 20px;
+  margin: 0 8px;
+  font-size: 14px;
+  background-color: #ffffff;
+}
+
+.input-container button {
+  background-color: #25d366;
+  color: white;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* Date Separators */
+.date-separator {
+  text-align: center;
+  margin: 15px 0;
+  position: relative;
+}
+
+.date-separator span {
+  background-color: #d9e9ed;
+  color: #54656f;
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  display: inline-block;
+}
+
+/* Message Status Indicators */
+.message-status {
+  display: flex;
+  align-items: center;
+}
+
+.tick {
+  font-size: 14px;
+  margin-left: 2px;
+  color: #667781;
+}
+
+.tick.seen {
+  color: #53bdeb;
+}
+
+/* Improved Voice Message UI */
+.voice-message-container {
+  display: flex;
+  align-items: center;
+  padding: 8px;
+}
+
+.voice-play-button {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #25d366;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 8px;
+  color: white;
+  cursor: pointer;
+}
+
+.voice-progress-bar {
+  flex-grow: 1;
+  height: 4px;
+  background-color: rgba(0, 0, 0, 0.1);
+  border-radius: 2px;
+  margin-right: 8px;
+  position: relative;
+}
+
+.voice-progress {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 30%;
+  background-color: #25d366;
+  border-radius: 2px;
+}
+
+.voice-duration {
+  font-size: 12px;
+  color: #667781;
+  min-width: 40px;
+  text-align: right;
+}

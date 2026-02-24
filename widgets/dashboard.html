@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WhatsApp Admin Dashboard</title>
+
+  <!-- Zoho SDK -->
+  <script src="https://live.zwidgets.com/js-sdk/1.1/ZohoEmbededAppSDK.min.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #f4f6f9;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    .dashboard {
+      padding: 20px;
+    }
+
+    /* Header */
+    .header {
+      background: #ffffff;
+      padding: 16px 20px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+
+    .header-left h2 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .email {
+      margin-top: 4px;
+      color: #6c757d;
+      font-size: 14px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2px solid #ddd;
+    }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .btn-primary {
+      background: #4f46e5;
+      color: white;
+    }
+
+    .btn-danger {
+      background: #dc3545;
+      color: white;
+    }
+
+    .btn-light {
+      background: #e9ecef;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+
+    /* Actions */
+    .actions {
+      margin: 20px 0;
+      display: flex;
+      gap: 12px;
+    }
+
+    /* Card */
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+
+    .card h3 {
+      margin-top: 0;
+    }
+
+    /* Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+    }
+
+    thead {
+      background: #f1f3f5;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid #eee;
+    }
+
+    tbody tr:hover {
+      background: #f9fafb;
+    }
+
+    /* Message Button */
+    .msgBtn {
+      background: #198754;
+      color: white;
+      padding: 6px 12px;
+      font-size: 13px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .msgBtn:hover {
+      background: #157347;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Hidden States -->
+  <div style="display:none">
+    <div id="multiState"></div>
+    <div id="userIdState"></div>
+    <div id="orgIdState"></div>
+  </div>
+
+  <div class="dashboard">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <h2 id="orgID">Organization ID</h2>
+        <div id="orgEmail" class="email"></div>
+      </div>
+
+      <div class="header-right">
+        <button class="btn btn-light" onclick="location.reload()">🔄 Refresh</button>
+        <img id="profilePic" class="avatar" />
+      </div>
+    </header>
+
+    <!-- Actions -->
+    <div class="actions">
+      <button id="btnToggle" class="btn btn-primary"></button>
+      <button onclick="openAuth()" class="btn btn-danger">Authenticate</button>
+    </div>
+
+    <!-- Content -->
+    <div class="card">
+      <h3>Session Users</h3>
+      <div class="main"></div>
+    </div>
+
+  </div>
+
+  <script src="./utils.js"></script>
+
+  <script>
+    function openAuth(){
+      window.open(
+        "https://accounts.zoho.com/oauth/v2/auth?scope=ZohoCRM.signals.ALL,ZohoCRM.users.ALL,ZohoCRM.settings.ALL,ZohoCRM.modules.ALL,ZohoCRM.org.ALL&client_id=1000.11URC786A1IWFDYP8Q1NFOV8I8D8YZ&response_type=code&access_type=offline&redirect_uri=https://whatsapp.fairforse.com/testapi/zoho/handleAuth",
+        "_blank"
+      );
+    }
+
+    let apiUrl = "https://whatsapp.fairforse.com/testapi";
+    // let apiUrl = "http://192.168.10.32:8000";
+
+
+    ZOHO.embeddedApp.on("PageLoad", async function () {
+      const getUser = await ZOHO.CRM.CONFIG.getCurrentUser();
+      const getOrgInfo = await ZOHO.CRM.CONFIG.getOrgInfo();
+
+      let userId = getUser.users[0].id;
+      let orgId = getOrgInfo.org[0].zgid;
+        // let userId = "6927226000000571001";
+        // let orgId = "895394812";
+      let email = getUser.users[0].email;
+      let image = getUser.users[0].image_link;
+
+      document.getElementById("userIdState").innerText = userId;
+      document.getElementById("orgIdState").innerText = orgId;
+
+      document.getElementById("orgEmail").textContent = email;
+      document.getElementById("orgID").textContent = `Organization ID: ${orgId}`;
+      document.getElementById("profilePic").src = image;
+
+      const res = await fetch(`${apiUrl}/zoho/getRecord`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-api-key": "FFJt3of4c5itnbmt",
+        },
+        body: JSON.stringify({ id: userId }),
+      });
+      console.log("Fetched record", res);
+
+      let data1 = await res.json();
+      let multi = data1.message.multi === true || data1.message.multi === "true";
+
+      document.getElementById("multiState").setAttribute("data-multi", multi);
+      document.getElementById("btnToggle").textContent =
+        multi ? "Multi Number Session" : "Single Number Session";
+
+      const mainContainer = document.querySelector(".main");
+      mainContainer.innerHTML = "Loading users...";
+
+      const response = await fetch(`${apiUrl}/zoho/getSessionUser`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-api-key": "FFJt3of4c5itnbmt",
+        },
+        body: JSON.stringify({ orgId : orgId }),
+      });
+      console.log("Fetched session users", response);
+
+      const users = await response.json();
+      mainContainer.innerHTML = "";
+
+      const table = document.createElement("table");
+      table.innerHTML = `
+        <thead>
+          <tr>
+            <th>User ID</th>
+            <th>Email</th>
+            <th>Status</th>
+            <th>Messages</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      `;
+
+      const tbody = table.querySelector("tbody");
+
+      for (const user of users) {
+        const tr = document.createElement("tr");
+
+        const status = await sessionStatusCheck(apiUrl, user.id);
+        console.log("User Status:");
+
+        tr.innerHTML = `
+          <td>${user.id}</td>
+          <td>${user.email || "N/A"}</td>
+          <td>${status}</td>
+          <td><button class="msgBtn" onclick="alert('Coming Soon')">Show Messages</button></td>
+        `;
+
+        tbody.appendChild(tr);
+      }
+
+      mainContainer.appendChild(table);
+    });
+
+    ZOHO.embeddedApp.init();
+
+    document.getElementById("btnToggle").addEventListener("click", async () => {
+      let multi = document.getElementById("multiState").getAttribute("data-multi") === "true";
+      multi = !multi;
+
+      document.getElementById("multiState").setAttribute("data-multi", multi);
+      document.getElementById("btnToggle").textContent =
+        multi ? "Multi Number Session" : "Single Number Session";
+
+      toggleMulti(apiUrl,
+        document.getElementById("orgIdState").textContent,
+        multi
+      );
+    });
+  </script>
+</body>
+</html>

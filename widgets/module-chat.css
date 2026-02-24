@@ -1,0 +1,448 @@
+/* Mobile Chat Widget CSS */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: #f0f0f0;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  touch-action: manipulation;
+}
+
+.chat-widget {
+  width: 100%;
+  height: 100vh;
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+.chat-container {
+  flex-grow: 1;
+  padding: 8px 4px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Message styles for mobile */
+.message {
+  position: relative;
+  padding: 6px 7px 8px 9px;
+  margin-bottom: 2px;
+  border-radius: 7.5px;
+  max-width: 85%;
+  word-wrap: break-word;
+  line-height: 1.4;
+  min-height: auto;
+  font-size: 15px;
+}
+
+.message.outgoing {
+  background-color: #d9fdd3;
+  align-self: flex-end;
+  margin-left: 16px;
+  margin-right: 8px;
+}
+
+.message.incoming {
+  background-color: #ffffff;
+  align-self: flex-start;
+  border: 1px solid #e5e5ea;
+  margin-left: 8px;
+  margin-right: 16px;
+}
+
+.message-content p {
+  margin: 0;
+  padding-bottom: 5px;
+  line-height: 19px;
+  color: #111b21;
+  word-wrap: break-word;
+}
+
+/* Reply message styles */
+.reply-message {
+  border-left: 3px solid #128c7e;
+  background-color: rgba(18, 140, 126, 0.1);
+  margin-bottom: 6px;
+}
+
+.reply-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 4px;
+  padding: 2px 0;
+  border-bottom: 1px solid rgba(18, 140, 126, 0.2);
+  font-size: 13px;
+}
+
+.reply-icon {
+  color: #128c7e;
+  font-size: 12px;
+  margin-right: 6px;
+}
+
+.reply-to-text {
+  font-size: 11px;
+  color: #128c7e;
+  font-weight: 600;
+  margin-right: 6px;
+}
+
+.replied-content {
+  background-color: rgba(255, 255, 255, 0.7);
+  border-radius: 6px;
+  padding: 6px;
+  margin-bottom: 6px;
+  border-left: 2px solid #128c7e;
+  font-size: 12px;
+  max-height: 50px;
+}
+
+/* Date separator */
+.date-separator {
+  text-align: center;
+  margin: 12px 0;
+}
+
+.date-separator span {
+  background-color: #e1f3fb;
+  color: #54656f;
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+/* Message footer */
+.message-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  margin-top: 2px;
+  min-height: 15px;
+}
+
+.message-time {
+  font-size: 10px;
+  color: #667781;
+  white-space: nowrap;
+  line-height: 15px;
+}
+
+/* Status ticks */
+.tick-mark {
+  position: relative;
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+}
+
+.tick-sent::before,
+.tick-delivered::before,
+.tick-seen::before {
+  font-size: 14px;
+  line-height: 15px;
+}
+
+/* Input area */
+.input-container {
+  display: flex;
+  padding: 8px;
+  background-color: #f0f0f0;
+  align-items: center;
+  border-top: 1px solid #ddd;
+}
+
+.input-container input[type="text"] {
+  flex-grow: 1;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 20px;
+  margin: 0 4px;
+  font-size: 15px;
+  min-height: 40px;
+  outline: none;
+}
+
+.input-container button {
+  background-color: #128c7e;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+/* Attachment buttons */
+.attachment-btn,
+#recordBtn,
+.refBtn,
+.get-latest-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: none;
+  border: none;
+  color: #128c7e;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 2px;
+}
+
+#recordBtn {
+  background-color: #128c7e;
+  color: white;
+}
+
+/* Attachment options */
+.attachment-options {
+  position: fixed;
+  bottom: 70px;
+  left: 10px;
+  right: 10px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  padding: 8px;
+  z-index: 100;
+  display: none;
+}
+
+.attachment-option {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.attachment-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12px;
+  color: white;
+  font-size: 16px;
+}
+
+/* File message styles */
+.file-message {
+  display: flex;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.05);
+  border-radius: 8px;
+  padding: 6px;
+  margin-bottom: 4px;
+}
+
+.file-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 8px;
+  color: white;
+  font-size: 16px;
+}
+
+.file-name {
+  font-size: 13px;
+  max-width: 160px;
+}
+
+.file-size {
+  font-size: 11px;
+}
+
+/* Media previews */
+.image-preview,
+.video-preview {
+  max-width: 180px;
+  max-height: 180px;
+  border-radius: 8px;
+  margin-top: 4px;
+}
+
+/* Audio controls */
+.audio-controls {
+  position: fixed;
+  bottom: 70px;
+  left: 10px;
+  right: 10px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  padding: 12px;
+  z-index: 100;
+  display: none;
+}
+
+.audio-controls-timer {
+  font-size: 20px;
+}
+
+.audio-control-btn {
+  width: 44px;
+  height: 44px;
+  font-size: 18px;
+}
+
+/* Modals */
+.confirmation-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+.confirmation-content {
+  background-color: white;
+  border-radius: 12px;
+  padding: 16px;
+  width: 85%;
+  max-width: 300px;
+}
+
+.confirmation-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.confirmation-btn {
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+/* Preview container */
+.preview-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.9);
+  z-index: 1000;
+  display: none;
+  flex-direction: column;
+}
+
+.preview-content {
+  background-color: transparent;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.preview-image,
+.preview-video {
+  max-width: 100%;
+  max-height: 70vh;
+}
+
+/* Loading indicator */
+.loading-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 100;
+}
+
+.loading-spinner {
+  width: 32px;
+  height: 32px;
+  margin-bottom: 8px;
+}
+
+/* Message options */
+.message-options-menu {
+  position: absolute;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  z-index: 20;
+  min-width: 120px;
+  padding: 6px 0;
+}
+
+.message-options-item {
+  padding: 10px 14px;
+  font-size: 13px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 360px) {
+  .message {
+    max-width: 80%;
+    font-size: 14px;
+  }
+  
+  .input-container input[type="text"] {
+    font-size: 14px;
+    padding: 8px 10px;
+  }
+}
+
+/* Touch feedback */
+.attachment-btn:active,
+#recordBtn:active,
+.refBtn:active,
+.get-latest-btn:active,
+.message-options-item:active,
+.confirmation-btn:active {
+  transform: scale(0.95);
+  opacity: 0.8;
+}
+
+/* Hide scrollbar but keep functionality */
+.chat-container::-webkit-scrollbar {
+  display: none;
+  width: 0;
+}
+
+/* Animation for new messages */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.message {
+  animation: fadeIn 0.2s ease-out;
+}

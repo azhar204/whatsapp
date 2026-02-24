@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://live.zwidgets.com/js-sdk/1.1/ZohoEmbededAppSDK.min.js"></script>
+    <title>Message Form</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        background-color: #f5f7fa;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .container {
+        background-color: #ffffff;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 30px 40px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        max-width: 500px;
+        width: 100%;
+      }
+
+      .main {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .line {
+        display: flex;
+        flex-direction: column;
+      }
+
+      label {
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #333;
+      }
+
+      input[type="text"],
+      textarea {
+        padding: 10px 12px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        font-size: 14px;
+        resize: vertical;
+      }
+
+      input::placeholder,
+      textarea::placeholder {
+        color: #aaa;
+      }
+
+      textarea {
+        min-height: 100px;
+      }
+
+      #submit {
+        background-color: #3f8efc;
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 5px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        align-self: flex-end;
+      }
+
+      #submit:hover {
+        background-color: #256dd3;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="main">
+        <div class="line">
+          <label for="message">Message</label>
+          <textarea id="message" placeholder="Enter your message"></textarea>
+        </div>
+        <button onclick="handleSubmit()" id="submit">Submit</button>
+      </div>
+    </div>
+    <script>
+      async function handleSubmit() {
+        console.log("Curent Location: ", window.location.href);
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const module = urlParams.get("module");
+        console.log("Module: ", module);
+
+        ZOHO.embeddedApp.init().then(async function () {
+          try {
+            const action = await ZOHO.CRM.ACTION.setConfig({
+              Phone: "${!Accounts.Phone}",
+              Message: document.getElementById("message").value,
+            });
+            console.log("Action: ", action);
+          } catch (error) {
+            console.log("Error: ", error);
+            
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Lead Created</title>
+  <script src="https://live.zwidgets.com/js-sdk/1.1/ZohoEmbededAppSDK.min.js"></script>
+</head>
+<body>
+  <h3>Lead is created</h3>
+  <p>Enter your first message below. It will be saved to backend.</p>
+
+  <form id="messageForm">
+    <textarea id="messageInput" placeholder="Type your message..." required></textarea><br>
+    <button type="submit">Save Message</button>
+  </form>
+
+  <div id="status"></div>
+
+  <script>
+    const apiUrl = "http://192.168.10.7:8000";
+    let orgId = null;
+    let userId = null;
+
+    ZOHO.embeddedApp.on("PageLoad", async function () {
+      const getUser = await ZOHO.CRM.CONFIG.getCurrentUser();
+      const getOrgInfo = await ZOHO.CRM.CONFIG.getOrgInfo();
+
+      userId = getUser.users[0].id;
+      orgId = getOrgInfo.org[0].zgid;
+
+      console.log("UserId:", userId, "OrgId:", orgId);
+    });
+
+    ZOHO.embeddedApp.init();
+
+    document.getElementById("messageForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const message = document.getElementById("messageInput").value;
+      document.getElementById("status").innerText = "Saving...";
+
+      try {
+        const res = await fetch(`${apiUrl}/zoho/saveMessage`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-api-key": "FFJt3of4c5itnbmt"
+          },
+          body: JSON.stringify({
+            orgId: orgId,
+            userId: userId,
+            message: message
+          })
+        });
+
+        const data = await res.json();
+        document.getElementById("status").innerText = "Message saved successfully!";
+        console.log("Response:", data);
+      } catch (err) {
+        document.getElementById("status").innerText = "Error saving message.";
+        console.error(err);
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+1. Introduction & Purpose
+
+This document serves as the definitive guide for a powerful Node.js server application designed to bridge the gap between WhatsApp messaging and Zoho CRM. Its core purpose is to provide a seamless, automated integration that allows businesses to manage their WhatsApp communications directly within their Zoho CRM environment.
+
+
+The system achieves this by:
+
+- Establishing and managing multiple WhatsApp sessions simultaneously.
+- Capturing all incoming and outgoing messages in real-time.
+- Automatically creating new leads in Zoho CRM from unknown WhatsApp contacts.
+- Storing message history and metadata in a local MongoDB database.
+- Providing a rich API for sending messages, managing chats, and interacting with Zoho data.
+- Utilizing real-time websockets (Socket.io) to provide instant updates to a connected user interface.
+
+
+2. Core Technologies & Architecture
+The application is built upon a modern, robust stack, each component chosen for its specific strengths:
+
+- Express.js: The backbone of our server, providing a robust and minimalist framework for routing and handling HTTP requests.
+- Baileys (@whiskeysockets/baileys): A state-of-the-art, library-driven WhatsApp client. It's the engine that connects to WhatsApp's Web protocol, allowing us to send and receive messages programmatically without needing an official WhatsApp Business API account.
+- MongoDB with Mongoose: Our database of choice. MongoDB's flexible, document-based structure is perfect for storing varied message data, while Mongoose provides an elegant schema-based solution for data validation and interaction.
+- Socket.io: This is our real-time communication layer. It enables the server to push live updates (like new messages or connection status changes) directly to any connected client UI, eliminating the need for constant polling.
+- Axios: A reliable, promise-based HTTP client used for all external API communication, primarily with the Zoho CRM APIs.
+
+
+System Flow Overview
+Initialization: The server starts (index.js), connects to MongoDB, and attempts to restore any previously saved WhatsApp sessions from the file system.
+- Session Creation: A user requests a new session via the API (/session/start/:sessionId). The sessionManager takes over, using Baileys to create a WhatsApp socket.
+- Authentication: Baileys generates a unique QR code. The user scans this with their WhatsApp app to link the session.
+- Event Handling: The sessionManager attaches vigilant event listeners to the socket. It listens for connection updates, new messages (messages.upsert), and message status changes (messages.update).
+- Message Processing: When a message arrives, the system determines if it's an incoming or outgoing message.
+It checks if the message contains a file attachment.The message content, sender, and metadata are saved to the MongoDB WhatsappMessage collection. The system then triggers background processes: it adds the sender's phone number to a queue to be checked/created as a Lead in Zoho CRM.
+- Real-time Updates: Simultaneously, the server uses Socket.io to broadcast the new message's details to the correct user's web interface in real-time.
+- Background Jobs: Separate, scheduled processes run periodically (e.g., every 5 minutes) to process the queues. One job checks for new leads to create in Zoho, and another updates message statuses.
+
+3. API Endpoints
+The API is structured logically into several routers, each handling a specific domain of functionality. All protected endpoints require a valid API key sent in the x-api-key header.
+
+3.1 Session Management (/session)
+This is the control panel for all WhatsApp connections.
+
+GET /session/start/:sessionId: Initiates the creation of a new WhatsApp session with the given ID. If the session is already active, it will return a success message.
+GET /session/status/:sessionId: Retrieves the current status of a session (e.g., connecting, open, qr_waiting).
+GET /session/qr/:sessionId: Returns the raw QR code string for a session that is waiting to be scanned.
+GET /session/qr/:sessionId/image: Returns the QR code as a PNG image, which can be directly embedded in an <img> tag.
+GET /session/restart/:sessionId: A convenience endpoint that terminates a session and immediately starts a new one with the same ID.
+GET /session/terminate/:sessionId: Logs out and cleanly shuts down a specific session.
+GET /session/summary: Provides a high-level overview of all active and inactive sessions.
+GET /session/terminateAll: Terminates all sessions currently managed by the server.
+
+3.3 Message Operations (/message)
+These endpoints provide fine-grained control over individual messages within a chat.
+
+POST /message/react/:sessionId: Reacts to a message with an emoji (e.g., 👍, ❤️).
+POST /message/delete/:sessionId: Deletes a message (for everyone, if possible).
+POST /message/forward/:sessionId: Forwards a message to another chat.
+POST /message/download-media/:sessionId: Downloads the media content (image, video, document) from a message and returns it as a base64 string.
+POST /message/reply/:sessionId: Sends a reply to a specific message. This is a crucial endpoint. The request body must include the quoted message object to provide context to WhatsApp.
+
+Example Reply Payload:
+
+{
+  "jid": "1234567890@s.whatsapp.net",
+  "text": "Sure, here is the document you requested.",
+  "quoted": {
+    "key": { "id": "ORIGINAL_MESSAGE_ID", "remoteJid": "1234567890@s.whatsapp.net", "fromMe": false },
+    "message": { "conversation": "Can you send me that file?" }
+  }
+}
+
+
+3.4 Zoho Integration (/zoho)
+This router handles all authentication and data synchronization with Zoho CRM.
+
+GET /zoho/handleAuth: The callback endpoint for Zoho's OAuth 2.0 flow. It exchanges an authorization code for access and refresh tokens.
+GET /zoho/getRecords: Retrieves all stored Zoho organization credentials from the server's local file.
+POST /zoho/updateTokens: Manually triggers the process of refreshing all stored access tokens using their refresh tokens.
+POST /zoho/getZohoLeads: Fetches all leads from a Zoho CRM and intelligently groups them by their assigned owner.
+POST /zoho/getZohoUsers: Fetches all users from Zoho CRM, grouped by their roles or status.
+POST /zoho/toggleStatus: Enables or disables "multi-session" mode for an organization, which changes how user connections are managed.
+
+3.5 WhatsApp Message Management (/whatsapp-message)
+This router focuses on the data related to messages, rather than the live WhatsApp interaction.
+
+GET /whatsapp-message/messages: Retrieves a paginated list of messages for a specific session and phone number from the database.
+POST /whatsapp-message/createFileRecord: An internal endpoint used to create a database record for a message that includes a file attachment.
+POST /whatsapp-message/fileReply: A powerful, composite endpoint. It accepts a file upload, processes it, saves it, and then internally calls the /message/reply endpoint to send the file as a reply to another message.
+DELETE /whatsapp-message/deleteSessionFiles: Deletes all physical files from the server storage that are associated with a given session ID.
+
+4. Background Processes & Queues
+To ensure reliability and prevent overwhelming the Zoho CRM, the system employs an intelligent queue-based mechanism for background tasks.
+
+- Lead Creation Queue (createLead.js): When an unknown number sends a message, the system doesn't try to create a Zoho lead immediately. Instead, it adds the phone number to a queue. A separate, scheduled process runs every 5 minutes, processing this queue. It checks if a lead already exists in Zoho, and if not, it creates one. This prevents API rate-limiting and handles temporary Zoho downtime gracefully.
+- Status Update Queue (updateStatusToZohoCRM.js): When a message's status changes (e.g., from sent to delivered), the message ID and new status are added to another queue. This queue is also processed periodically to update the corresponding message record in the local MongoDB database.
+
+
+5. Real-time Communication (Socket.io)
+To provide a responsive, live user experience, the server leverages Socket.io. When a client UI connects, it registers itself using specific events:
+
+register-user: A standard user registers their userId, orgId, and socketId.
+**`register-agent``: A special type of user (an agent) registers themselves.
+The server then uses the stored socketId to emit events:
+
+whastapp-message: This is the most important event. The server emits this whenever a new message is received, a message status is updated, or a file is processed. The UI can listen for this event to update the chat window in real-time without any user action.
+
+
+6. Data Models
+WhatsApp Message Model
+This is the central schema for storing all message data in MongoDB.
+
+{
+  messageType: String,     // e.g., 'text', 'image', 'audio'
+  fileUrl: String,        // Path to the stored file, if any
+  number: String,         // The sender's phone number
+  sessionId: String,      // The unique identifier for the WhatsApp session
+  status: String,         // e.g., 'sent', 'delivered', 'received', 'seen'
+  messageId: String,      // The unique ID from WhatsApp for this message
+  replyMessage: String,   // The content of the message being replied to
+  message: String,        // The text content of the message
+  type: String,          // 'text' or 'file'
+  deviceId: String,      // The remoteJid of the chat
+  timestamps: true        // Automatically adds createdAt and updatedAt
+}
+
+7. Authentication & Security
+Every request to a protected endpoint must pass through a series of security checkpoints (middleware):
+
+- API Key (apikey): The first line of defense. The request must include the x-api-key header with the correct value.
+Session Name Validation (sessionNameValidation): Ensures that the sessionId in the URL path is in a safe format (alphanumeric, hyphens, underscores).
+- Session Validation (sessionValidation): For session-specific routes, this middleware checks that a session with the given ID actually exists and, crucially, that its status is open. It prevents actions on disconnected or non-existent sessions.
+
+8. Setup & Installation
+- Install Dependencies: Open a terminal in the project root and run npm install. This will download all the required packages listed in package.json.
+- MongoDB: Ensure you have a running MongoDB instance. The application is configured to connect to mongodb://localhost:27017/Whatsapp by default.
+- Environment: While many configurations are hardcoded, for a production deployment, these should be moved to environment variables (e.g., database URL, API keys, port).
+- Start the Server:
+- For production: npm start
+- For development with auto-restart on file changes: npm run dev
+- The server will start on port 8000 by default. You can access the health check endpoint at http://localhost:8000/.
+
+
+9. Key Concepts & Conventions
+- JID (Jabber ID): This is the fundamental identifier for users and groups on WhatsApp.
+- Individual contacts: PhoneNumber@s.whatsapp.net
+- Groups: GroupID@g.us
+- Message Status Codes: The system uses numeric codes from Baileys internally:
+  3: Message has been delivered to the recipient's device.
+  4: Message has been read by the recipient.

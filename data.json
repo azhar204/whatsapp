@@ -1,0 +1,345 @@
+[
+  {
+    "id": "5737209000000413001",
+    "primaryEmail": "user4@demo.fairchanceforcrm.com",
+    "accessToken": "1000.46511e7296e064d1626ceee5052ee2fa.c939242225962ac745e47736d02fb427",
+    "refreshToken": "1000.61be54da83f5f001a07ed65b5294c588.cadc72621661868f1a8d01f1e970571b",
+    "clientId": "1000.11URC786A1IWFDYP8Q1NFOV8I8D8YZ",
+    "secretId": "1c3fe9ab96d294db5d43040eadb4c124ef31d5929e",
+    "baseUrl": "https://www.zohoapis.com",
+    "orgId": "809481313",
+    "isMeta": true,
+    "phoneNumberId": "871196392752763",
+    "whatsappToken": "EAAmjC1P3az8BQn4ZBuOkZAkC4SWYxuQZArW8J4jm6tEzj4bNIJh3U76CiPCrZAbPn0ROUm0mXsvVELUcRwAWLZCIZBmsWsLyqeuNoLlZB5JZCMFbjXz4g2cG9joge0OybEimgtNZCBnScqh37ZByrFOUYyJygROZCeTy4hZBKj6pk2v5GHwCft6CBnJg5PmBfAMD94ve0ZAEck0JZBxhB1h5XvuZCUDgD13GalGg3hPzxRyegTgziCQTajrrwOLCtIjcv5ari30fOpyfoFuZA7YR1ffMZCM6ZA"
+  },
+  {
+    "id": "7258159000000591001",
+    "clientId": "1000.11URC786A1IWFDYP8Q1NFOV8I8D8YZ",
+    "secretId": "1c3fe9ab96d294db5d43040eadb4c124ef31d5929e",
+    "refreshToken": "1000.97beb2f823792140ea0aa33be6fc70f8.ab2140e935bda92435c2ab4b526f53c9",
+    "accessToken": "1000.e9ad426bb43707c4718924c098680ab5.6be923db00517bc13ff23d7c9bea88af",
+    "baseUrl": "https://www.zohoapis.com",
+    "primaryEmail": "zoho9988@gmail.com",
+    "orgId": "910903351",
+    "isMeta": "true",
+    "multi": "false",
+    "phoneNumberId": "1006697875857654",
+    "whatsappToken": "EAAQZBh1xCJNwBQpNjLQIP7SRwEeuaxAXnji6MJEHZADHnj1EtEwgPNRP62vsMTC8iSvkgFsOEQdINPrDvsK9QZCMOlJfqmmvtDUPjmj3NZAzqMha0gfr50bPggJQlhIaM8NpfF9Q4ONU6UmWTfdicwGgVva7oowljrXDbWbzhgKuyUHVjpAflI4VUryObQZDZD"
+  },
+  {
+    "id": "6927226000000571001",
+    "clientId": "1000.11URC786A1IWFDYP8Q1NFOV8I8D8YZ",
+    "secretId": "1c3fe9ab96d294db5d43040eadb4c124ef31d5929e",
+    "refreshToken": "1000.2a7529ea373343c14a7395c8e8e13662.b9edbc537a08a6a494c18bc9aaf2da59",
+    "accessToken": "1000.4968c7894aabc49c2ac9cc34ff462736.1023e7674a496c638b9761200b2a926f",
+    "baseUrl": "https://www.zohoapis.com",
+    "primaryEmail": "john@realestatedubai.no",
+    "orgId": "895394812",
+    "multi": false,
+    "role": "admin",
+    "socketInfo": [
+      {
+        "userEmail": "jewellefy4@gmail.com",
+        "socketId": "GDYFRmYL1oQ4FH_nAAK6",
+        "status": "disconnected"
+      },
+      {
+        "userEmail": "tore.martin@realestatedubai.no",
+        "userId": "6927226000001242001",
+        "socketId": "SWJWgKnvGPO9OAqhAAAP",
+        "status": "disconnected"
+      },
+      {
+        "userEmail": "ivanka@realestatedubai.no",
+        "userId": "6927226000005608001",
+        "socketId": "NIOMQV8_rP6sDntPAAAO",
+        "status": "disconnected"
+      },
+      {
+        "userEmail": "john@realestatedubai.no",
+        "userId": "6927226000000571001",
+        "socketId": "mOpIubPGzB-8T59sAAAX",
+        "status": "disconnected"
+      }
+    ]
+  },
+  {
+    "primaryEmail": "jewellefy4@gmail.com",
+    "accessToken": "1000.5cbd05848848a7a7c0a1df4a3e8c44bf.5a8b043f4762e01a276d554aaedf493a",
+    "refreshToken": "1000.2a7529ea373343c14a7395c8e8e13662.b9edbc537a08a6a494c18bc9aaf2da59",
+    "clientId": "1000.11URC786A1IWFDYP8Q1NFOV8I8D8YZ",
+    "secretId": "1c3fe9ab96d294db5d43040eadb4c124ef31d5929e",
+    "baseUrl": "https://www.zohoapis.com",
+    "orgId": "895394812",
+    "socketId": "GDYFRmYL1oQ4FH_nAAK6",
+    "multi": false,
+    "status": "disconnected"
+  },
+  {
+    "id": "5737209000000413001",
+    "clientId": "1000.11URC786A1IWFDYP8Q1NFOV8I8D8YZ",
+    "secretId": "1c3fe9ab96d294db5d43040eadb4c124ef31d5929e",
+    "refreshToken": "1000.8ad4a7d2ab5aa7f112bfb89d53641e4f.f415b42894bfaa2dd7dcba96dcd4ff6d",
+    "accessToken": "1000.d455f233dfae09caa8148dde8dcd2936.ae71d01a48a1b58c8264c030a44628e9",
+    "baseUrl": "https://www.zohoapis.com",
+    "primaryEmail": "user4@demo.fairchanceforcrm.com",
+    "moduleName": "CustomModule2",
+    "orgId": "809481313",
+    "multi": false,
+    "role": "admin",
+    "socketInfo": [
+      {
+        "userEmail": "user4@demo.fairchanceforcrm.com",
+        "userId": "5737209000000413001",
+        "socketId": "dDCd-Vmsnrob2XDlAAAL",
+        "status": "disconnected"
+      }
+    ]
+  },
+  {
+    "id": "6927226000001242001",
+    "primaryEmail": "tore.martin@realestatedubai.no",
+    "accessToken": "1000.d499ec4c70528767b78a0da693f64731.2090c6ee8bcdefec0a1d3ca3fe762313",
+    "refreshToken": "1000.2a7529ea373343c14a7395c8e8e13662.b9edbc537a08a6a494c18bc9aaf2da59",
+    "clientId": "1000.11URC786A1IWFDYP8Q1NFOV8I8D8YZ",
+    "secretId": "1c3fe9ab96d294db5d43040eadb4c124ef31d5929e",
+    "baseUrl": "https://www.zohoapis.com",
+    "orgId": "895394812",
+    "socketId": "PJA-G1pfhKYKiXSHAAAD",
+    "multi": false,
+    "status": "disconnected"
+  },
+  {
+    "id": "6927226000005608001",
+    "primaryEmail": "ivanka@realestatedubai.no",
+    "accessToken": "1000.92678b5e03f2ae1961754af34655d378.0048659bfe176ba79199c13b5f1eb66d",
+    "refreshToken": "1000.2a7529ea373343c14a7395c8e8e13662.b9edbc537a08a6a494c18bc9aaf2da59",
+    "clientId": "1000.11URC786A1IWFDYP8Q1NFOV8I8D8YZ",
+    "secretId": "1c3fe9ab96d294db5d43040eadb4c124ef31d5929e",
+    "baseUrl": "https://www.zohoapis.com",
+    "orgId": "895394812",
+    "socketId": "1H-S7wxAFzP2JWn1AABB",
+    "multi": false,
+    "status": "disconnected"
+  },
+  {
+    "id": "3733732000000191015",
+    "clientId": "1000.11URC786A1IWFDYP8Q1NFOV8I8D8YZ",
+    "secretId": "1c3fe9ab96d294db5d43040eadb4c124ef31d5929e",
+    "refreshToken": "1000.9636e141bffcf922c95ca513ed5f2aff.f79358b77dd6b3ed2b388bc8e5390bdb",
+    "accessToken": "1000.22c05a45c4324dd686d1239af3f7587c.e1cb8009d94b2069eeb9890849085b55",
+    "baseUrl": "https://accounts.zoho.com",
+    "primaryEmail": "fairchance@fairchanceforcrm.com",
+    "moduleName": "CustomModule1",
+    "orgId": "681730188",
+    "socketId": "1trnYg8psRbXbv6uAAAH",
+    "status": "disconnected",
+    "role": "admin",
+    "multi": "false",
+    "socketInfo": [
+      {
+        "userEmail": "marketing@fairchanceforcrm.com",
+        "userId": "3733732000018452001",
+        "socketId": "RPmXsOKuUvyrMED5AAAF",
+        "status": "disconnected"
+      },
+      {
+        "userEmail": "bda@fairchanceforcrm.com",
+        "userId": "3733732000058672001",
+        "socketId": "lbrnJtp-_k78ausWAAAL",
+        "status": "disconnected"
+      },
+      {
+        "userEmail": "finance@fairchanceforcrm.com",
+        "userId": "3733732000022506001",
+        "socketId": "urYO3EGItmchtRwcAAAB",
+        "status": "disconnected"
+      },
+      {
+        "userEmail": "fairchance@fairchanceforcrm.com",
+        "userId": "3733732000000191015",
+        "socketId": "UcTbX0VSuyKLfDqsAABN",
+        "status": "disconnected"
+      },
+      {
+        "userEmail": "support@fairchanceforcrm.com",
+        "userId": "3733732000003759001",
+        "socketId": "5qpv36Opq6f74NKGAAB7",
+        "status": "disconnected"
+      },
+      {
+        "userEmail": "developer@fairchanceforcrm.com",
+        "userId": "3733732000003745001",
+        "socketId": "pUda_pvc12Cot6IhAAAs",
+        "status": "disconnected"
+      },
+      {
+        "userEmail": "pm@fairchanceforcrm.com",
+        "userId": "3733732000003793001",
+        "socketId": "sOQ9N-naLUQVbku8AABH",
+        "status": "disconnected"
+      },
+      {
+        "userEmail": "drive@fairchanceforcrm.com",
+        "userId": "3733732000115607001",
+        "socketId": "DWO3T6qBG9bDAdJfAAAM",
+        "status": "disconnected"
+      },
+      {
+        "userEmail": "fairchanceforcrm84@hotmail.com",
+        "userId": "3733732000091205013",
+        "socketId": "4-QDXqTS2Y5WcvI_AABt",
+        "status": "disconnected"
+      },
+      {
+        "userEmail": "fairchanceforcrm42@gmail.com",
+        "userId": "3733732000080096001",
+        "socketId": "_VgQAB9nveHMgkd0AAAT",
+        "status": "disconnected"
+      }
+    ]
+  },
+  {
+    "id": "3733732000018452001",
+    "primaryEmail": "marketing@fairchanceforcrm.com",
+    "accessToken": "1000.a69a286ed822f3905fc6df11ae883637.18d8a7d30ab0f6cbfc80e33db966c46d",
+    "refreshToken": "1000.9636e141bffcf922c95ca513ed5f2aff.f79358b77dd6b3ed2b388bc8e5390bdb",
+    "clientId": "1000.11URC786A1IWFDYP8Q1NFOV8I8D8YZ",
+    "secretId": "1c3fe9ab96d294db5d43040eadb4c124ef31d5929e",
+    "baseUrl": "https://accounts.zoho.com",
+    "orgId": "681730188",
+    "socketId": "CCZIL6TfaMb9flCoAAA7",
+    "multi": "false",
+    "status": "connected"
+  },
+  {
+    "id": "3733732000058672001",
+    "primaryEmail": "bda@fairchanceforcrm.com",
+    "accessToken": "1000.10c4d5fa574dee9c83582e0f71a24658.ea0686c07a246cf1f8e327ca9f85aa6c",
+    "refreshToken": "1000.9636e141bffcf922c95ca513ed5f2aff.f79358b77dd6b3ed2b388bc8e5390bdb",
+    "clientId": "1000.11URC786A1IWFDYP8Q1NFOV8I8D8YZ",
+    "secretId": "1c3fe9ab96d294db5d43040eadb4c124ef31d5929e",
+    "baseUrl": "https://accounts.zoho.com",
+    "orgId": "681730188",
+    "socketId": "gRI7HrDRy4itSgRWAAAT",
+    "multi": "false",
+    "status": "disconnected"
+  },
+  {
+    "id": "3733732000022506001",
+    "primaryEmail": "finance@fairchanceforcrm.com",
+    "accessToken": "1000.22ba28889c808e3a456c2b07f646a43f.bb397240efc8cca677d5c808eecac7ba",
+    "refreshToken": "1000.9636e141bffcf922c95ca513ed5f2aff.f79358b77dd6b3ed2b388bc8e5390bdb",
+    "clientId": "1000.11URC786A1IWFDYP8Q1NFOV8I8D8YZ",
+    "secretId": "1c3fe9ab96d294db5d43040eadb4c124ef31d5929e",
+    "baseUrl": "https://accounts.zoho.com",
+    "orgId": "681730188",
+    "socketId": "6x9MQuj0Knk5amuNAAAL",
+    "multi": "false",
+    "status": "connected"
+  },
+  {
+    "id": "3733732000003759001",
+    "primaryEmail": "support@fairchanceforcrm.com",
+    "accessToken": "1000.9c8b68cff67eadfbadd098c38ec18cd8.bd4b79d04523490ccb9a60e6629c30b7",
+    "refreshToken": "1000.9636e141bffcf922c95ca513ed5f2aff.f79358b77dd6b3ed2b388bc8e5390bdb",
+    "clientId": "1000.11URC786A1IWFDYP8Q1NFOV8I8D8YZ",
+    "secretId": "1c3fe9ab96d294db5d43040eadb4c124ef31d5929e",
+    "baseUrl": "https://accounts.zoho.com",
+    "orgId": "681730188",
+    "socketId": "wIsP7Bfq95Oq89t8AAAD",
+    "multi": "false",
+    "status": "disconnected"
+  },
+  {
+    "id": "3733732000003745001",
+    "primaryEmail": "developer@fairchanceforcrm.com",
+    "accessToken": "1000.c3877a0be913e0aa14b8a84152012981.addf33aa39a0a69e5b73277e2d85c8c7",
+    "refreshToken": "1000.9636e141bffcf922c95ca513ed5f2aff.f79358b77dd6b3ed2b388bc8e5390bdb",
+    "clientId": "1000.11URC786A1IWFDYP8Q1NFOV8I8D8YZ",
+    "secretId": "1c3fe9ab96d294db5d43040eadb4c124ef31d5929e",
+    "baseUrl": "https://accounts.zoho.com",
+    "orgId": "681730188",
+    "socketId": "hw_m5VGvj1xlStPEAAAD",
+    "multi": "false",
+    "status": "disconnected"
+  },
+  {
+    "id": "3733732000003793001",
+    "primaryEmail": "pm@fairchanceforcrm.com",
+    "accessToken": "1000.1be54a5e18ecb063c54072bcc6eb2065.36bfeca494b740fe1ab20005907fe3c1",
+    "refreshToken": "1000.9636e141bffcf922c95ca513ed5f2aff.f79358b77dd6b3ed2b388bc8e5390bdb",
+    "clientId": "1000.11URC786A1IWFDYP8Q1NFOV8I8D8YZ",
+    "secretId": "1c3fe9ab96d294db5d43040eadb4c124ef31d5929e",
+    "baseUrl": "https://accounts.zoho.com",
+    "orgId": "681730188",
+    "socketId": "YCOgQ_MY7JRlgp6ZAAAH",
+    "multi": "false",
+    "status": "connected"
+  },
+  {
+    "id": "3733732000115607001",
+    "primaryEmail": "drive@fairchanceforcrm.com",
+    "accessToken": "1000.319745f2c8c82a0c69ed6c991d31fe15.78a417cbe72357e38b1e4c3cdd2a5349",
+    "refreshToken": "1000.9636e141bffcf922c95ca513ed5f2aff.f79358b77dd6b3ed2b388bc8e5390bdb",
+    "clientId": "1000.11URC786A1IWFDYP8Q1NFOV8I8D8YZ",
+    "secretId": "1c3fe9ab96d294db5d43040eadb4c124ef31d5929e",
+    "baseUrl": "https://accounts.zoho.com",
+    "orgId": "681730188",
+    "socketId": "90sccsS34iUUhI-NAAAL",
+    "multi": "false",
+    "status": "disconnected"
+  },
+  {
+    "id": "3733732000091205013",
+    "primaryEmail": "fairchanceforcrm84@hotmail.com",
+    "accessToken": "1000.db47a31af6873ade35bfa274054737d3.946369b8b1b465e7d4936fcf2348e79a",
+    "refreshToken": "1000.9636e141bffcf922c95ca513ed5f2aff.f79358b77dd6b3ed2b388bc8e5390bdb",
+    "clientId": "1000.11URC786A1IWFDYP8Q1NFOV8I8D8YZ",
+    "secretId": "1c3fe9ab96d294db5d43040eadb4c124ef31d5929e",
+    "baseUrl": "https://accounts.zoho.com",
+    "orgId": "681730188",
+    "socketId": "GWGN46BqAqOPlpX1AAAH",
+    "multi": "false",
+    "status": "connected"
+  },
+  {
+    "id": "3733732000080096001",
+    "primaryEmail": "fairchanceforcrm42@gmail.com",
+    "accessToken": "1000.10eb8748649691848b3258c9d57f23e7.f8e686ca68cf0fbcb7f7ea9773209664",
+    "refreshToken": "1000.9636e141bffcf922c95ca513ed5f2aff.f79358b77dd6b3ed2b388bc8e5390bdb",
+    "clientId": "1000.11URC786A1IWFDYP8Q1NFOV8I8D8YZ",
+    "secretId": "1c3fe9ab96d294db5d43040eadb4c124ef31d5929e",
+    "baseUrl": "https://accounts.zoho.com",
+    "orgId": "681730188",
+    "socketId": "xHYRMT9nwnkOqX7TAAAY",
+    "multi": "false",
+    "status": "disconnected"
+  },
+  {
+    "id": "7258159000000591001",
+    "clientId": "1000.11URC786A1IWFDYP8Q1NFOV8I8D8YZ",
+    "secretId": "1c3fe9ab96d294db5d43040eadb4c124ef31d5929e",
+    "refreshToken": "1000.e8cf20751c672728926d650e07fd7db4.c34289473ca03b31a27312ecc18168c0",
+    "accessToken": "1000.8109ac315ec3b7624e1577f1a3f418df.fc8a386b408c8861b0da5e86ab98e5fb",
+    "baseUrl": "https://www.zohoapis.com",
+    "primaryEmail": "zoho9988@gmail.com",
+    "orgId": "914344763",
+    "isMeta": "true",
+    "multi": "false"
+  },
+  {
+    "id": "7185876000000587001",
+    "clientId": "1000.11URC786A1IWFDYP8Q1NFOV8I8D8YZ",
+    "secretId": "1c3fe9ab96d294db5d43040eadb4c124ef31d5929e",
+    "refreshToken": "1000.ddafd09f1cf23954cc2fc1bba62cd8ce.85dbd070072db1397ebc3d4755350be9",
+    "accessToken": "1000.5e80f06052bd13042e9ca32f7784ca23.79cdc3ec6a9a8c210b685d9961e32938",
+    "baseUrl": "https://www.zohoapis.com",
+    "primaryEmail": "safahsnatural@gmail.com",
+    "orgId": "910838608",
+    "isMeta": "true",
+    "multi": "false",
+    "phoneNumberId": "906016165939089",
+    "whatsappToken": "EAANajatTnjEBQoGpT0YK1CtOZAKXynC6fU5KWKtXDA0nRZBjZBdK7Vjkik8ZAOfveJn513DUHy67qolwtof65UU4XZCVU52scQofQkZAZAlPz5NFnrDFz7JqmbcUKb37UxD8YjMoIek9jjzeKWbgXWlxMobXYGWV8nrlrXv87Vdxq4H3Fbq3nZAa8fLgXgvMXRVtrgZDZD"
+  }
+]

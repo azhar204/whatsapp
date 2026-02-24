@@ -1,0 +1,155 @@
+https://accounts.zoho.com/oauth/v2/auth?scope=ZohoCRM.signals.ALL,ZohoCRM.settings.workflow_rules.ALL,ZohoCRM.users.ALL,ZohoCRM.settings.ALL,ZohoCRM.modules.ALL,ZohoCRM.org.ALL,ZohoSearch.securesearch.READ,ZohoCRM.Files.CREATE,ZohoCRM.Files.READ&client_id=1000.11URC786A1IWFDYP8Q1NFOV8I8D8YZ&response_type=code&access_type=offline&redirect_uri=http://localhost:8000/zoho/handleAuth
+
+
+https://accounts.zoho.com/oauth/v2/auth?scope=ZohoCRM.signals.ALL,ZohoCRM.users.ALL,ZohoCRM.settings.ALL,ZohoCRM.org.ALL,ZohoSearch.securesearch.READ&client_id=1000.11URC786A1IWFDYP8Q1NFOV8I8D8YZ&response_type=code&access_type=offline&redirect_uri=http://localhost:8000/meta/handleMetaAuth
+
+
+ //  const socket = io(`https://whatsapp.fairforse.com`, {
+    //     transports: ["websocket", "polling"],
+    //     withCredentials: true,
+    //     path: "/testapi/socket.io/",
+    //   });
+
+ssh -R 80:localhost:3000 serveo.net
+
+    https://accounts.zoho.com/oauth/v2/auth?scope=ZohoCRM.signals.ALL, ZohoCRM.settings.workflow_rules.ALL ,ZohoCRM.users.ALL,ZohoCRM.users.ALL,ZohoCRM.settings.ALL,ZohoCRM.modules.ALL,ZohoCRM.org.ALL,ZohoSearch.securesearch.READ,ZohoCRM.Files.CREATE,ZohoCRM.Files.READ&client_id=1000.11URC786A1IWFDYP8Q1NFOV8I8D8YZ&response_type=code&access_type=offline&redirect_uri=https://whatsapp.fairforse.com/testapi/zoho/handleAuth
+
+
+
+
+    socket.on("whastapp-message", async (data) => {
+    console.log("Received whastapp-message event:", data);
+
+    // Check if this is a status update for an outgoing message
+    if (data.From_Me && data.status !== undefined) {
+        // This is a status update for an outgoing message
+        const currentPhoneNumber = document.getElementById("ph_no").innerText;
+
+        // Extract the base phone number (remove any suffix after :)
+        const messagePhoneNumber = data.number.split(":")[0];
+
+        // Only process if this status update is for the current phone number
+        if (messagePhoneNumber === currentPhoneNumber) {
+            let statusText = "";
+
+            // Convert status number to text
+            if (data.status === 3) {
+                statusText = "delivered";
+            } else if (data.status === 4) {
+                statusText = "seen";
+            }
+
+            // Add a small delay to ensure the message is rendered
+            setTimeout(() => {
+                // Update the message status in the UI
+                if (statusText) {
+                    updateMessageStatus(data.messageId, statusText);
+                }
+            }, 100);
+        }
+        return; // Don't process further for status updates
+    }
+    
+    // Rest of the message processing code...
+});
+
+
+{
+    "id": "5737209000000413001",
+    "clientId": "1000.11URC786A1IWFDYP8Q1NFOV8I8D8YZ",
+    "secretId": "1c3fe9ab96d294db5d43040eadb4c124ef31d5929e",
+    "refreshToken": "1000.9866d644ba48b019036deb183313e174.a7f9f7c6f6bcde34a8695bd01342c1ab",
+    "accessToken": "1000.ea5540952c028daf48a5912f9664ce3a.6c780298d5189b64a4eed998862f38df",
+    "baseUrl": "https://accounts.zoho.com",
+    "primaryEmail": "user4@demo.fairchanceforcrm.com",
+    "moduleName": "CustomModule2",
+    "orgId": "809481313",
+    "socketId": "XiXPfxjz3HJldRmbAAAr",
+    "status": "disconnected",
+    "multi": false,
+    "plan": "advanced",
+    "role": "admin"
+  },
+
+
+
+  {
+    "message": "Record deleted successfully",
+    "data": [
+        {
+            "id": "1",
+            "clientId": "1000.11URC786A1IWFDYP8Q1NFOV8I8D8YZ",
+            "secretId": "1c3fe9ab96d294db5d43040eadb4c124ef31d5929e",
+            "refreshToken": "1000.9866d644ba48b019036deb183313e174.a7f9f7c6f6bcde34a8695bd01342c1ab",
+            "accessToken": "1000.6040a9a129e9e81d5be5f441fd9bb7e7.f60a951edadcac252e947607fc13be1f",
+            "baseUrl": "https://accounts.zoho.com",
+            "primaryEmail": "user4@demo.fairchanceforcrm.com",
+            "moduleName": "CustomModule2",
+            "orgId": "809481313",
+            "socketId": "VmN3cqqTI52adhf3AABE",
+            "status": "disconnected",
+            "multi": true,
+            "plan": "advanced"
+        },
+        {
+            "id": "5737209000000413001",
+            "clientId": "1000.11URC786A1IWFDYP8Q1NFOV8I8D8YZ",
+            "secretId": "1c3fe9ab96d294db5d43040eadb4c124ef31d5929e",
+            "refreshToken": "1000.da094aa68dc8304aec13d1b2b1a1dc42.35bb7bd39fecbbe6c50bfb6e0a6b839a",
+            "accessToken": "1000.00cca50baf7fda263854f53abcaab15a.0c526bfd15ed195949231ffd2090b76e",
+            "baseUrl": "https://accounts.zoho.com",
+            "primaryEmail": "user4@demo.fairchanceforcrm.com",
+            "moduleName": "CustomModule2",
+            "orgId": "809481313",
+            "socketId": "26xo2r11ol59pnAIAABD",
+            "status": "disconnected"
+        },
+        {
+            "id": "3733732000000191015",
+            "clientId": "1000.11URC786A1IWFDYP8Q1NFOV8I8D8YZ",
+            "secretId": "1c3fe9ab96d294db5d43040eadb4c124ef31d5929e",
+            "refreshToken": "1000.9636e141bffcf922c95ca513ed5f2aff.f79358b77dd6b3ed2b388bc8e5390bdb",
+            "accessToken": "1000.00b3cf0ac9699a942c50a380a38910dd.fe3ebef22b2b14420960b5d0e706fc4b",
+            "baseUrl": "https://accounts.zoho.com",
+            "primaryEmail": "fairchance@fairchanceforcrm.com",
+            "moduleName": "CustomModule1",
+            "orgId": "681730188",
+            "socketId": "4_SwFHC3y9ihuogQAABf",
+            "status": "disconnected"
+        },
+        {
+            "id": "6920424000000582001",
+            "clientId": "1000.11URC786A1IWFDYP8Q1NFOV8I8D8YZ",
+            "secretId": "1c3fe9ab96d294db5d43040eadb4c124ef31d5929e",
+            "refreshToken": "1000.09de00fe74c43ba9bacb7063dbf14fcd.7ade900bb9e997fddd0321d7c484e2f6",
+            "accessToken": "1000.85f8c73644ceabdd4d2cc241e75acd7d.aca4d9f885120f14e2b81e5b3f0e158f",
+            "baseUrl": "https://accounts.zoho.com",
+            "primaryEmail": "mskiani627@gmail.com",
+            "orgId": "908934410",
+            "socketId": "os7DW4PSJOxj7JsEAACU",
+            "status": "disconnected"
+        }
+    ]
+}
+
+
+
+https://accounts.zoho.com/oauth/v2/auth?scope=ZohoCreator.meta.application.READ,ZohoCreator.meta.form.READ&client_id=1000.BGMPBFOWHTIWTJ9CKZB5BBPQDJ2L6H&response_type=code&access_type=offline&redirect_uri=http://localhost:8000/creator/oauth
+
+
+
+
+
+
+
+{
+    "access_token": "1000.655030e0881f0df6f49bf165be3ece7e.3c4844fa29cd7088db1c4c8ea9c54264",
+    "refresh_token": "1000.451b8821a63b7e53fe880f3a0b1527c7.b1289f567b065eb3d6b83c61041f055c",
+    "scope": "ZohoCreator.meta.form.READ ZohoCreator.meta.application.READ",
+    "api_domain": "https://www.zohoapis.com",
+    "token_type": "Bearer",
+    "expires_in": 3600
+}
+
+
+

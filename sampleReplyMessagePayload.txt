@@ -1,0 +1,172 @@
+========================
+1. Text Reply
+========================
+{
+  "jid": "923005645467@s.whatsapp.net",
+  "text": "This is my reply message",
+  "quoted": {
+    "key": {
+      "remoteJid": "923005645467@s.whatsapp.net", /// receiver number
+      "fromMe": true,
+      "id": "AC43797309831311D682D040C5E02E47" // reply message id
+    },
+    "message": {
+      "conversation": "This is my reply message body " // Reply Message text
+    }
+  }
+}
+
+========================
+2. Document Reply (PDF via URL)
+========================
+{
+  "jid": "923005645467@s.whatsapp.net",
+  "quoted": {
+    "key": {
+      "remoteJid": "923005645467@s.whatsapp.net",
+      "fromMe": true,
+      "id": "AC43797309831311D682D040C5E02E47"
+    },
+    "message": {
+      "conversation": "Tt"
+    }
+  },
+  "document": {
+    "url": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+    "mimetype": "application/pdf",
+    "fileName": "demo-file.pdf"
+  }
+}
+
+========================
+3. Image Reply (URL)
+========================
+{
+  "jid": "923005645467@s.whatsapp.net",
+  "quoted": {
+    "key": {
+      "remoteJid": "923005645467@s.whatsapp.net",
+      "fromMe": true,
+      "id": "AC43797309831311D682D040C5E02E47"
+    },
+    "message": {
+      "conversation": "Tt"
+    }
+  },
+  "image": {
+    "url": "https://www.w3.org/People/mimasa/test/imgformat/img/w3c_home.jpg",
+    "caption": "Here’s a demo image"
+  }
+}
+
+========================
+4. Audio Reply (Voice Note OGG/Opus)
+========================
+{
+  "jid": "923005645467@s.whatsapp.net",
+  "quoted": {
+    "key": {
+      "remoteJid": "923005645467@s.whatsapp.net",
+      "fromMe": true,
+      "id": "AC43797309831311D682D040C5E02E47"
+    },
+    "message": {
+      "conversation": "Tt"
+    }
+  },
+  "audio": {
+    "url": "https://file-examples.com/storage/fe1b9c8b2b2f4f9b8b7f4f9/2017/11/file_example_OOG_1MG.ogg",
+    "mimetype": "audio/ogg; codecs=opus",
+    "ptt": true
+  }
+}
+
+========================
+5. Audio Reply (MP3 generic)
+========================
+{
+  "jid": "923005645467@s.whatsapp.net",
+  "quoted": {
+    "key": {
+      "remoteJid": "923005645467@s.whatsapp.net",
+      "fromMe": true,
+      "id": "AC43797309831311D682D040C5E02E47"
+    },
+    "message": {
+      "conversation": "Tt"
+    }
+  },
+  "audio": {
+    "url": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
+    "mimetype": "audio/mpeg",
+    "ptt": false
+  }
+}
+
+========================
+6. Audio Reply (WAV generic)
+========================
+{
+  "jid": "923005645467@s.whatsapp.net",
+  "quoted": {
+    "key": {
+      "remoteJid": "923005645467@s.whatsapp.net",
+      "fromMe": true,
+      "id": "AC43797309831311D682D040C5E02E47"
+    },
+    "message": {
+      "conversation": "Tt"
+    }
+  },
+  "audio": {
+    "url": "https://file-examples.com/storage/fe1b9c8b2b2f4f9b8b7f4f9/2017/11/file_example_WAV_1MG.wav",
+    "mimetype": "audio/wav",
+    "ptt": false
+  }
+}
+
+========================
+7. Audio Reply (AAC generic)
+========================
+{
+  "jid": "923005645467@s.whatsapp.net",
+  "quoted": {
+    "key": {
+      "remoteJid": "923005645467@s.whatsapp.net",
+      "fromMe": true,
+      "id": "AC43797309831311D682D040C5E02E47"
+    },
+    "message": {
+      "conversation": "Tt"
+    }
+  },
+  "audio": {
+    "url": "https://file-examples.com/storage/fe1b9c8b2b2f4f9b8b7f4f9/2017/11/file_example_AAC_1MG.aac",
+    "mimetype": "audio/aac",
+    "ptt": false
+  }
+}
+
+========================
+8. Video Reply
+========================
+{
+  "jid": "923005645467@s.whatsapp.net",
+  "quoted": {
+    "key": {
+      "remoteJid": "923005645467@s.whatsapp.net",
+      "fromMe": true,
+      "id": "AC43797309831311D682D040C5E02E47"
+    },
+    "message": {
+      "conversation": "Tt"
+    }
+  },
+  "video": {
+    "url": "https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_1mb.mp4",
+    "caption": "Demo video reply"
+  }
+}
+
+
+21109932064855

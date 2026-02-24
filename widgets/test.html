@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Message Sender</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+            width: 100%;
+            max-width: 500px;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #128c7e;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="file"],
+        select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background: #fafafa;
+        }
+
+        input[type="text"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #25d366;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.1);
+        }
+
+        input[type="file"] {
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        .file-info {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f5f5f5;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .checkbox-group:hover {
+            background: #e8f5e9;
+        }
+
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #25d366;
+            cursor: pointer;
+        }
+
+        .checkbox-group label {
+            margin: 0;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .reply-section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+            padding: 15px;
+            background: #e3f2fd;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #2196f3;
+        }
+
+        .reply-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        button.sending {
+            background: #ffc107;
+        }
+
+        button.success {
+            background: #4caf50;
+        }
+
+        button.error {
+            background: #f44336;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .response {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 14px;
+            display: none;
+            animation: slideUp 0.3s ease;
+        }
+
+        .response.show {
+            display: block;
+        }
+
+        .response.success {
+            background: #e8f5e9;
+            color: #2e7d32;
+            border: 1px solid #a5d6a7;
+        }
+
+        .response.error {
+            background: #ffebee;
+            color: #c62828;
+            border: 1px solid #ef9a9a;
+        }
+
+        .response pre {
+            background: rgba(0,0,0,0.05);
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .icon {
+            font-size: 24px;
+            margin-right: 5px;
+        }
+
+        /* Voice Recording Styles - FIXED */
+        .voice-recorder {
+            display: none;
+            background: #f5f5f5;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+            border: 2px dashed #ccc;
+        }
+
+        .voice-recorder.active {
+            display: block !important;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .voice-recorder.recording {
+            border-color: #f44336;
+            background: #ffebee;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(244, 67, 54, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(244, 67, 54, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(244, 67, 54, 0); }
+        }
+
+        .rec-btn {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #f44336;
+            border: none;
+            color: white;
+            font-size: 32px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(244, 67, 54, 0.4);
+        }
+
+        .rec-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(244, 67, 54, 0.6);
+        }
+
+        .rec-btn.recording {
+            background: #666;
+            animation: pulse-rec 1.5s infinite;
+        }
+
+        @keyframes pulse-rec {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .rec-status {
+            font-size: 14px;
+            color: #666;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        .rec-timer {
+            font-size: 24px;
+            color: #f44336;
+            font-weight: bold;
+            margin: 10px 0;
+            font-family: monospace;
+        }
+
+        .audio-preview {
+            margin-top: 15px;
+            display: none;
+        }
+
+        .audio-preview.show {
+            display: block;
+        }
+
+        .audio-preview audio {
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .rec-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .rec-actions button {
+            flex: 1;
+            padding: 10px;
+            font-size: 14px;
+        }
+
+        .btn-secondary {
+            background: #666;
+        }
+
+        .btn-secondary:hover {
+            background: #555;
+        }
+
+        .btn-danger {
+            background: #f44336;
+        }
+
+        .btn-danger:hover {
+            background: #d32f2f;
+        }
+
+        .file-preview {
+            margin-top: 10px;
+            padding: 10px;
+            background: #e8f5e9;
+            border-radius: 8px;
+            font-size: 12px;
+            color: #2e7d32;
+            display: none;
+            border-left: 4px solid #4caf50;
+        }
+
+        .file-preview.show {
+            display: block;
+        }
+
+        .or-divider {
+            text-align: center;
+            margin: 15px 0;
+            color: #999;
+            font-size: 12px;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .or-divider::before,
+        .or-divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 40%;
+            height: 1px;
+            background: #ddd;
+        }
+
+        .or-divider::before { left: 0; }
+        .or-divider::after { right: 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><span class="icon">💬</span>WhatsApp Sender</h1>
+            <p>Send messages via Meta WhatsApp API</p>
+        </div>
+
+        <form id="messageForm">
+            <div class="form-group">
+                <label for="to">To (Phone Number)</label>
+                <input type="text" id="to" name="to" value="923213301979" placeholder="e.g., 923213301979">
+            </div>
+
+            <div class="form-group">
+                <label for="text">Message Text</label>
+                <input type="text" id="text" name="text" value="Hello" placeholder="Enter your message">
+            </div>
+
+            <div class="form-group">
+                <label for="type">Message Type</label>
+                <select id="type" name="type">
+                    <option value="text">Text</option>
+                    <option value="image">Image</option>
+                    <option value="video">Video</option>
+                    <option value="audio">Audio</option>
+                    <option value="document">Document</option>
+                </select>
+            </div>
+
+            <!-- Regular File Upload -->
+            <div class="form-group" id="fileGroup" style="display: none;">
+                <label for="file">Attach File</label>
+                <input type="file" id="file" name="file">
+                <div class="file-info">Select file for image, video, audio, or document types</div>
+                <div id="filePreview" class="file-preview"></div>
+            </div>
+
+            <!-- Voice Recorder (shown only for audio type) -->
+            <div class="voice-recorder" id="voiceRecorder">
+                <div class="rec-status" id="recStatus">Tap microphone to record voice message</div>
+                <button type="button" class="rec-btn" id="recBtn">🎤</button>
+                <div class="rec-timer" id="recTimer">00:00</div>
+                
+                <div class="or-divider">OR</div>
+                
+                <label style="font-size: 12px; color: #666; margin-bottom: 5px; display: block;">Upload audio file instead</label>
+                <input type="file" id="audioFile" name="audioFile" accept="audio/*" style="margin-top: 5px; display: block;">
+                
+                <div class="audio-preview" id="audioPreview">
+                    <audio id="audioPlayer" controls></audio>
+                    <div class="rec-actions">
+                        <button type="button" class="btn-secondary" id="clearAudio">Clear Audio</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="orgId">Organization ID</label>
+                <input type="text" id="orgId" name="orgId" value="914344763">
+            </div>
+
+            <div class="checkbox-group" onclick="toggleReply()">
+                <input type="checkbox" id="isReply" onchange="toggleReplySection()">
+                <label for="isReply">This is a reply to another message</label>
+            </div>
+
+            <div class="reply-section" id="replySection">
+                <div class="form-group">
+                    <label for="replyToId">Reply To Message ID (Meta WAMID)</label>
+                    <input type="text" id="replyToId" name="replyToId" value="wamid.HBgMOTIzMjEzMzAxOTc5FQIAERgSMzZGMjNDN0U5QTEwRDA5QkY1AA==" placeholder="wamid.XXXX...">
+                    <div class="file-info">Paste the Meta WhatsApp message ID (starts with wamid.)</div>
+                </div>
+            </div>
+
+            <button type="submit" id="submitBtn">
+                <span>Send Message</span>
+            </button>
+        </form>
+
+        <div id="response" class="response"></div>
+    </div>
+
+    <script>
+        // Voice recording variables
+        let mediaRecorder;
+        let audioChunks = [];
+        let audioBlob = null;
+        let recordingStartTime;
+        let recordingTimer;
+        let isRecording = false;
+        let audioStream = null;
+
+        // DOM elements
+        const recBtn = document.getElementById('recBtn');
+        const recStatus = document.getElementById('recStatus');
+        const recTimer = document.getElementById('recTimer');
+        const audioPreview = document.getElementById('audioPreview');
+        const audioPlayer = document.getElementById('audioPlayer');
+        const clearAudioBtn = document.getElementById('clearAudio');
+        const audioFileInput = document.getElementById('audioFile');
+        const voiceRecorder = document.getElementById('voiceRecorder');
+        const fileGroup = document.getElementById('fileGroup');
+        const typeSelect = document.getElementById('type');
+        const fileInput = document.getElementById('file');
+
+        // Toggle reply section visibility
+        function toggleReply() {
+            const checkbox = document.getElementById('isReply');
+            checkbox.checked = !checkbox.checked;
+            toggleReplySection();
+        }
+
+        function toggleReplySection() {
+            const checkbox = document.getElementById('isReply');
+            const section = document.getElementById('replySection');
+            if (checkbox.checked) {
+                section.classList.add('active');
+            } else {
+                section.classList.remove('active');
+            }
+        }
+
+        // Show/hide file input based on message type - FIXED
+        typeSelect.addEventListener('change', function() {
+            console.log('Type changed to:', this.value);
+            
+            // Hide all first
+            fileGroup.style.display = 'none';
+            voiceRecorder.style.display = 'none';
+            voiceRecorder.classList.remove('active');
+            
+            // Reset inputs
+            fileInput.value = '';
+            audioFileInput.value = '';
+            document.getElementById('filePreview').classList.remove('show');
+            clearRecording();
+            
+            if (this.value === 'audio') {
+                // Show voice recorder for audio type
+                console.log('Showing voice recorder');
+                voiceRecorder.style.display = 'block';
+                // Force reflow
+                void voiceRecorder.offsetWidth;
+                voiceRecorder.classList.add('active');
+            } else if (this.value !== 'text') {
+                // Show regular file input for other types
+                console.log('Showing file input');
+                fileGroup.style.display = 'block';
+            }
+        });
+
+        // File preview for regular files
+        fileInput.addEventListener('change', function(e) {
+            const filePreview = document.getElementById('filePreview');
+            if (this.files && this.files.length > 0) {
+                const file = this.files[0];
+                filePreview.textContent = `Selected: ${file.name} (${(file.size / 1024).toFixed(2)} KB)`;
+                filePreview.classList.add('show');
+            } else {
+                filePreview.classList.remove('show');
+            }
+        });
+
+        // Audio file selection (alternative to recording)
+        audioFileInput.addEventListener('change', function(e) {
+            if (this.files && this.files.length > 0) {
+                const file = this.files[0];
+                const url = URL.createObjectURL(file);
+                audioPlayer.src = url;
+                audioPreview.classList.add('show');
+                audioBlob = file; // Store for sending
+                recStatus.textContent = 'Audio file selected: ' + file.name;
+                recStatus.style.color = '#4caf50';
+            }
+        });
+
+        // Recording button click
+        recBtn.addEventListener('click', async function() {
+            if (!isRecording) {
+                await startRecording();
+            } else {
+                stopRecording();
+            }
+        });
+
+        // Clear audio button
+        clearAudioBtn.addEventListener('click', clearRecording);
+
+        async function startRecording() {
+            try {
+                console.log('Starting recording...');
+                audioStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                mediaRecorder = new MediaRecorder(audioStream);
+                audioChunks = [];
+
+                mediaRecorder.ondataavailable = (event) => {
+                    if (event.data.size > 0) {
+                        audioChunks.push(event.data);
+                    }
+                };
+
+                mediaRecorder.onstop = () => {
+                    console.log('Recording stopped, processing...');
+                    audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+                    const url = URL.createObjectURL(audioBlob);
+                    audioPlayer.src = url;
+                    audioPreview.classList.add('show');
+                    recStatus.textContent = 'Recording saved! Ready to send';
+                    recStatus.style.color = '#4caf50';
+                    recBtn.textContent = '🎤';
+                    recBtn.classList.remove('recording');
+                    voiceRecorder.classList.remove('recording');
+                    
+                    // Stop all tracks
+                    audioStream.getTracks().forEach(track => track.stop());
+                };
+
+                mediaRecorder.start();
+                isRecording = true;
+                recordingStartTime = Date.now();
+                
+                // Update UI
+                recBtn.textContent = '⏹';
+                recBtn.classList.add('recording');
+                recStatus.textContent = 'Recording... Tap stop button to finish';
+                recStatus.style.color = '#f44336';
+                voiceRecorder.classList.add('recording');
+                
+                // Start timer
+                recordingTimer = setInterval(updateTimer, 1000);
+                console.log('Recording started');
+                
+            } catch (err) {
+                console.error('Error accessing microphone:', err);
+                alert('Could not access microphone. Please allow microphone permissions or upload an audio file instead.');
+            }
+        }
+
+        function stopRecording() {
+            if (mediaRecorder && isRecording) {
+                console.log('Stopping recording...');
+                mediaRecorder.stop();
+                isRecording = false;
+                clearInterval(recordingTimer);
+                recTimer.textContent = '00:00';
+            }
+        }
+
+        function updateTimer() {
+            const elapsed = Math.floor((Date.now() - recordingStartTime) / 1000);
+            const minutes = Math.floor(elapsed / 60).toString().padStart(2, '0');
+            const seconds = (elapsed % 60).toString().padStart(2, '0');
+            recTimer.textContent = `${minutes}:${seconds}`;
+        }
+
+        function clearRecording() {
+            console.log('Clearing recording');
+            audioBlob = null;
+            audioChunks = [];
+            audioPreview.classList.remove('show');
+            audioPlayer.src = '';
+            recStatus.textContent = 'Tap microphone to record voice message';
+            recStatus.style.color = '#666';
+            recTimer.textContent = '00:00';
+            audioFileInput.value = '';
+        }
+
+        // Handle form submission
+        document.getElementById('messageForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const responseDiv = document.getElementById('response');
+            const type = typeSelect.value;
+            
+            // Validation
+            if (!document.getElementById('to').value.trim()) {
+                showError('Phone number is required');
+                return;
+            }
+            
+            // Check file/audio requirement for non-text types
+            if (type !== 'text') {
+                if (type === 'audio') {
+                    // For audio, check if we have recorded blob or selected file
+                    const audioFile = audioFileInput.files[0];
+                    if (!audioBlob && !audioFile) {
+                        showError('Please record audio or select an audio file');
+                        return;
+                    }
+                } else {
+                    // For other types, check regular file input
+                    if (fileInput.files.length === 0) {
+                        showError(`File is required for ${type} type messages`);
+                        return;
+                    }
+                }
+            }
+
+            // Disable button and show loading
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="spinner"></span>Sending...';
+            submitBtn.className = 'sending';
+            responseDiv.className = 'response';
+            
+            try {
+                const formData = new FormData();
+                
+                // Add text fields
+                formData.append('to', document.getElementById('to').value);
+                formData.append('text', document.getElementById('text').value);
+                formData.append('type', type);
+                formData.append('orgId', document.getElementById('orgId').value);
+                
+                // Add replyToId if checkbox is checked
+                const isReply = document.getElementById('isReply').checked;
+                if (isReply && document.getElementById('replyToId').value) {
+                    formData.append('replyToId', document.getElementById('replyToId').value);
+                }
+                
+                // Add file based on type
+                if (type === 'audio') {
+                    if (audioBlob && !(audioBlob instanceof File)) {
+                        // Use recorded audio - convert blob to file
+                        const audioFile = new File([audioBlob], 'voice-message.webm', { type: 'audio/webm' });
+                        formData.append('file', audioFile);
+                        console.log('Appending recorded audio:', audioFile.name, audioFile.size);
+                    } else if (audioBlob instanceof File) {
+                        // Use selected audio file
+                        formData.append('file', audioBlob);
+                        console.log('Appending selected audio file:', audioBlob.name);
+                    } else if (audioFileInput.files.length > 0) {
+                        // Fallback
+                        formData.append('file', audioFileInput.files[0]);
+                        console.log('Appending audio from input:', audioFileInput.files[0].name);
+                    }
+                } else if (fileInput.files.length > 0) {
+                    formData.append('file', fileInput.files[0]);
+                    console.log('Appending file:', fileInput.files[0].name);
+                }
+
+                // Debug: Log FormData contents
+                console.log('Sending FormData:');
+                for (let pair of formData.entries()) {
+                    console.log(pair[0] + ':', pair[1] instanceof File ? 
+                        `${pair[1].name} (${pair[1].size} bytes)` : pair[1]);
+                }
+
+                const response = await fetch('http://localhost:8000/api/send', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+                
+                if (response.ok) {
+                    submitBtn.innerHTML = '<span class="icon">✅</span>Sent Successfully!';
+                    submitBtn.className = 'success';
+                    responseDiv.className = 'response success show';
+                    responseDiv.innerHTML = `
+                        <strong>Success!</strong> Message sent successfully.
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `;
+                    
+                    // Reset form after success
+                    setTimeout(() => {
+                        fileInput.value = '';
+                        audioFileInput.value = '';
+                        document.getElementById('filePreview').classList.remove('show');
+                        clearRecording();
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = '<span>Send Message</span>';
+                        submitBtn.className = '';
+                    }, 3000);
+                } else {
+                    throw new Error(data.error || data.details || 'Failed to send message');
+                }
+                
+            } catch (error) {
+                submitBtn.innerHTML = '<span class="icon">❌</span>Failed!';
+                submitBtn.className = 'error';
+                responseDiv.className = 'response error show';
+                responseDiv.innerHTML = `
+                    <strong>Error!</strong> ${error.message}
+                    <pre>${error.stack || 'Check console for details'}</pre>
+                `;
+                
+                setTimeout(() => {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<span>Send Message</span>';
+                    submitBtn.className = '';
+                }, 3000);
+            }
+        });
+
+        function showError(message) {
+            const responseDiv = document.getElementById('response');
+            responseDiv.className = 'response error show';
+            responseDiv.innerHTML = `<strong>Validation Error:</strong> ${message}`;
+        }
+
+        // Initialize
+        console.log('Voice recorder initialized');
+    </script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ZohoCRM Socket Client</title>
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body>
+  <h2>Connecting to WebSocket...</h2>
+  <script>
+    const socket = io("http://192.168.10.17:8000", {
+      transports: ["websocket"],
+      reconnectionAttempts: 5,
+      timeout: 10000
+    });
+
+    //  const socket = io(`https://whatsapp.fairforse.com`, {
+    //     transports: ["websocket", "polling"],
+    //     withCredentials: true,
+    //     path: "/testapi/socket.io/",
+    //   });
+
+    socket.on("connect", () => {
+      console.log("Connected with socket ID:", socket.id);
+
+      // Emit register-user event with payload
+      socket.emit("register-user", {
+        orgId: "809481313",
+        userId: "1",
+        email: "user4@demo.fairchanceforcrm.com"
+      });
+
+       socket.on('whastapp-message', (data) => {
+      console.log('Received WhatsApp message:', data);
+    });
+
+    });
+
+   
+    // socket.on("connect_error", (err) => {
+    //   console.error("Connection error:", err.message);
+    // });
+
+    // socket.on("disconnect", () => {
+    //   console.warn("Disconnected from server");
+    // });
+
+    
+  </script>
+</body>
+</html>
